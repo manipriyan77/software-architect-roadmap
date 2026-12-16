@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task and microtask scheduling · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">Browser and server runtime</p><h1>Task and microtask scheduling</h1>
+<p class="course-intro">An event loop runs a task, then drains queued microtasks at a checkpoint before moving on to later tasks. Promise reactions use microtasks. A chain that continually schedules more microtasks can defer other work, including opportunities for rendering. Timer delays specify a lower bound rather than a promise of immediate execution.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Synchronous code</li><li>Microtask checkpoint</li><li>Rendering opportunity</li><li>Later timer task</li></ol></figure>
+<section><h2>Worked example</h2><p>The timer may become eligible while synchronous code still runs, but its callback cannot interrupt that execution. Once the current synchronous work returns, the queued promise reaction runs at the microtask checkpoint.</p><p>Add queueMicrotask inside the promise handler. That second microtask runs before the timer too. For a browser rendering investigation, pair this console trace with a Performance recording so that rendering opportunities and actual frames are distinguishable.</p><pre><code>setTimeout(() =&gt; console.log(&quot;timer&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;microtask&quot;));
+console.log(&quot;sync&quot;);</code></pre></section>
+<section class="course-exercise"><h2>Try it</h2><p>Predict the output order. What changes if you turn the Promise callback into another timer?</p>
+<details><summary>Show worked solution</summary><p>The synchronous log comes first, followed by the microtask and then the timer. Two timers with the same scheduled delay here run in registration order in the same browser context.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="unicode-numbers-and-safe-boundary-conversions.html">← Unicode, numbers and safe boundary conversions</a> <a href="cancellation-and-stale-browser-results.html">Cancellation and stale browser results →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

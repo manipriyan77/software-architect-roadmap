@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migration cutover and failback · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="cloud-architecture-finops" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Enterprise Cloud Architecture, DR &amp; FinOps</a></nav>
+<p class="course-eyebrow">Business outcomes and operating models</p><h1>Migration cutover and failback</h1>
+<p class="course-intro">A migration moves both live behavior and operating ownership. A cutover plan needs data reconciliation, decision criteria, observability and rollback or failback procedures. Once new writes occur, returning traffic to the old system can require replicating those writes in reverse.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Migrate copy</li><li>Compare live behavior</li><li>Shift traffic</li><li>Observe decision window</li><li>Recover or retire</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>What is your rollback decision after the new site has accepted writes and the legacy datastore is behind?</p>
+<details><summary>Show worked solution</summary><p>Predefine how new writes will be replicated or drained before traffic can return. Reconcile counts and critical invariants, time the decision window, and stop the migration if data recovery is outside the agreed tolerance.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.finops.org/framework/">FinOps Framework</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="unit-cost-and-attribution.html">← Unit cost and attribution</a> <a href="../../cloud-architecture-finops.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

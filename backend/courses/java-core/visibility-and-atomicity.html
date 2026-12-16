@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visibility and atomicity · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="java-core" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Java Core, Concurrency &amp; JVM</a></nav>
+<p class="course-eyebrow">Concurrency and diagnostics</p><h1>Visibility and atomicity</h1>
+<p class="course-intro">A happens-before relationship lets one thread reliably observe another&#x27;s writes through a synchronization action. Visibility alone does not make a read-modify-write sequence atomic. A volatile counter can lose increments when two callers read the same value and both store the same successor.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Read shared count</li><li>Compute successor</li><li>Competing write</li><li>Lost increment</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Decide whether a volatile flag is enough for shutdown notification and for counting successful requests.</p>
+<details><summary>Show worked solution</summary><p>A volatile flag is appropriate for a simple visibility signal. Use an atomic update for a counter, or a lock for changes involving several field invariants. Test contention separately from the correctness argument.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://dev.java/learn/">Java tutorials and JVM tools</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="streams-reductions-and-side-effects.html">← Streams, reductions and side effects</a> <a href="virtual-threads-and-constrained-resources.html">Virtual threads and constrained resources →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

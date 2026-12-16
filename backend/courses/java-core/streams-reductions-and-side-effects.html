@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streams, reductions and side effects · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="java-core" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Java Core, Concurrency &amp; JVM</a></nav>
+<p class="course-eyebrow">Language and library contracts</p><h1>Streams, reductions and side effects</h1>
+<p class="course-intro">A stream describes a pipeline whose intermediate operations can be lazy. A reduction should be associative if the pipeline can regroup work in parallel. Mutating a shared accumulator violates the independence assumed by parallel processing.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Source</li><li>Lazy intermediate stages</li><li>Terminal reduction</li><li>Combine partial answers</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Compare summing integer values with using subtraction as a parallel reduction. Predict why one composition is stable.</p>
+<details><summary>Show worked solution</summary><p>Addition is associative for these integer computations, while subtraction changes with regrouping. If using a mutable result, use an appropriate collector that creates independent partial accumulators and combines them correctly.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://dev.java/learn/">Java tutorials and JVM tools</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="generics-and-the-erased-runtime.html">← Generics and the erased runtime</a> <a href="visibility-and-atomicity.html">Visibility and atomicity →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

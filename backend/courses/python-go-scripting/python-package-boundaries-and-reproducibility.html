@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python package boundaries and reproducibility · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Go and shell</p><h1>Python package boundaries and reproducibility</h1>
+<p class="course-intro">Modules control import-time execution and names. A package&#x27;s build metadata declares its distribution inputs. An environment built from a local checkout can mask missing files or undeclared runtime dependencies. Verify the installed distribution from a fresh environment.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Declare package metadata</li><li>Build artifact</li><li>Install in fresh environment</li><li>Run public entry point</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A script works when run from the repo, but its packaged command fails on another machine. Reproduce the consumer path.</p>
+<details><summary>Show worked solution</summary><p>Install the wheel in an isolated environment outside the checkout, exercise the installed entry point, and verify dependencies and data files are declared. Keep side effects out of imports where practical.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="go-channels-and-goroutine-ownership.html">← Go channels and goroutine ownership</a> <a href="../../python-go-scripting.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditional types and distributivity · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">TypeScript type system and contracts</p><h1>Conditional types and distributivity</h1>
+<p class="course-intro">A conditional type applied to a naked type parameter distributes over union members. Wrapping the parameter in a tuple checks the union as a whole. This distinction can make an API return a union of individual results or answer a single question about all the alternatives.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Union type</li><li>Distribute or wrap</li><li>Evaluate condition</li><li>Inspect result</li></ol></figure>
+<section><h2>Worked example</h2><p>Expand Each manually: Each&lt;string&gt; evaluates to true and Each&lt;number&gt; evaluates to false. Their union is boolean. Wrapping both operands in tuples prevents the split, so the check asks whether [string or number] fits into [string].</p><p>Change the constraint to string or number, then compare results for never. Use a compile-time type assertion to record the intended behavior for your package&#x27;s supported TypeScript configuration.</p><pre><code>type Each&lt;T&gt; = T extends string ? true : false;
+type All&lt;T&gt; = [T] extends [string] ? true : false;
+type A = Each&lt;string|number&gt;;
+type B = All&lt;string|number&gt;;</code></pre></section>
+<section class="course-exercise"><h2>Try it</h2><p>Predict A and B below under strict TypeScript settings.</p>
+<details><summary>Show worked solution</summary><p>A becomes boolean because the two members produce true and false. B becomes false because the complete string or number union does not extend string.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.typescriptlang.org/docs/handbook/2/conditional-types.html">Conditional types</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="generic-inference-and-variance.html">← Generic inference and variance</a> <a href="module-resolution-and-public-package-surfaces.html">Module resolution and public package surfaces →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

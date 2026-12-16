@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idempotent writes and replay semantics · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="api-design" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">API Design: REST, GraphQL, gRPC &amp; Gateways</a></nav>
+<p class="course-eyebrow">Cross-service contracts</p><h1>Idempotent writes and replay semantics</h1>
+<p class="course-intro">Idempotency gives retries the same intended effect as a single operation. A creation endpoint can store a client key and associate it with the original input and outcome. The replay contract must define what happens when the same key arrives with a different request, and how long keys remain valid.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Request plus key</li><li>Reserve key and write outcome</li><li>Lose response</li><li>Replay recorded result</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Two identical order requests arrive concurrently. Design a test that proves only one order is created.</p>
+<details><summary>Show worked solution</summary><p>Use an atomic unique key scoped to the caller and operation. Assert one effect under concurrent requests and define replay behavior and retention. Reject conflicting reuse with a clear error.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI specification</a></li><li><a href="https://graphql.org/learn/">GraphQL learning guide</a></li><li><a href="https://grpc.io/docs/">gRPC documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="compatibility-in-rest-graphql-and-protobuf.html">Compatibility in REST, GraphQL and Protobuf →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

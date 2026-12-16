@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State locking and blast radius · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="infrastructure-as-code" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Infrastructure as Code (Terraform, CDK, Ansible)</a></nav>
+<p class="course-eyebrow">Terraform state and change safety</p><h1>State locking and blast radius</h1>
+<p class="course-intro">State locking coordinates writers to the same state when the backend implements it. A single state containing all infrastructure can amplify permission scope, contention and recovery impact. Splitting by ownership and lifecycle helps only if dependencies across states have stable contracts.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Acquire lock</li><li>Read coherent state</li><li>Apply limited changes</li><li>Release lock</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Two teams manage networking and application infrastructure. Propose a state split, a versioned interface and an incident recovery procedure.</p>
+<details><summary>Show worked solution</summary><p>Give separate state and credentials to independently owned layers, expose only necessary network identifiers, and use a backend with locking and recoverable versions. Rehearse diagnosing a stale lock and verify the original writer stopped before any exceptional recovery.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developer.hashicorp.com/terraform/language">Terraform language documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="module-refactors-and-stable-instances.html">← Module refactors and stable instances</a> <a href="../../infrastructure-as-code.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

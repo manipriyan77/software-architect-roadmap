@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitOps reconciliation and emergency changes · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="platform-engineering" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Platform Engineering &amp; GitOps</a></nav>
+<p class="course-eyebrow">Reusable delivery paths</p><h1>GitOps reconciliation and emergency changes</h1>
+<p class="course-intro">A GitOps controller compares desired configuration with the live system. Automatic sync can reverse an emergency manual edit before its purpose is achieved. An operational design should record who can override reconciliation, for how long, and how Git becomes authoritative again.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Commit desired state</li><li>Detect drift</li><li>Reconcile or declare exception</li><li>Record recovery in Git</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>During recovery a responder temporarily changes replica capacity. Design an auditable workflow for making the change and returning to normal.</p>
+<details><summary>Show worked solution</summary><p>Use an expedited reviewed Git change or a controlled time-bounded exception documented in the incident. Reconcile the final desired state, remove the exception, and measure time to recovery.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://argo-cd.readthedocs.io/en/stable/">Argo CD documentation</a></li><li><a href="https://backstage.io/docs/overview/what-is-backstage/">Backstage documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="backstage-ownership-and-golden-paths.html">Backstage ownership and golden paths →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

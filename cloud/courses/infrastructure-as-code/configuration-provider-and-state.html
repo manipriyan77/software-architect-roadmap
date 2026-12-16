@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configuration, provider and state · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="infrastructure-as-code" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Infrastructure as Code (Terraform, CDK, Ansible)</a></nav>
+<p class="course-eyebrow">Terraform state and change safety</p><h1>Configuration, provider and state</h1>
+<p class="course-intro">Terraform configuration declares desired resources. Providers read and modify real infrastructure. State links Terraform addresses to remote identities. A manual change can create drift between recorded and current reality. A plan is the point to inspect intended changes after reading the available remote state.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Load configuration and state</li><li>Read remote objects</li><li>Build change plan</li><li>Review and apply</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A bucket was changed manually. Identify whether the next plan should restore configuration, accept the new setting, or import a new object.</p>
+<details><summary>Show worked solution</summary><p>Decide who owns the intended configuration first. Compare the plan against that expectation and update code for accepted changes. Import only if a real object has yet to be mapped to a managed address.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developer.hashicorp.com/terraform/language">Terraform language documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="module-refactors-and-stable-instances.html">Module refactors and stable instances →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

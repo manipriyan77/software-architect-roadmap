@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closures capture bindings · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">JavaScript language mechanics</p><h1>Closures capture bindings</h1>
+<p class="course-intro">A closure keeps access to the lexical bindings around a function. A shared mutable binding can change between creating and calling the function. This explains why collecting callbacks from a var loop can give identical results even though each function object is distinct. A let loop creates a per-iteration binding.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Create lexical environment</li><li>Capture binding</li><li>Mutate or create next binding</li><li>Invoke callback</li></ol></figure>
+<section><h2>Worked example</h2><p>Trace the loop as four assignments to a single binding: 0, 1, 2, and finally 3. Each callback closes over that binding. No callback runs inside the loop, so the last assignment is visible when map runs.</p><p>Now replace var with let. On each iteration the callback closes over that iteration&#x27;s binding. Pausing at function creation and again inside the callback exposes the distinction in a debugger.</p><pre><code>const callbacks = [];
+for (var i = 0; i &lt; 3; i++) callbacks.push(() =&gt; i);
+console.log(callbacks.map(fn =&gt; fn()));</code></pre></section>
+<section class="course-exercise"><h2>Try it</h2><p>Predict what the three callbacks return, then replace var with let.</p>
+<details><summary>Show worked solution</summary><p>With var, the callbacks share i and return 3, 3, 3 after the loop. With let, they return 0, 1, 2. For intentionally shared state, make the shared scope apparent in the code.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/closure">Variable scope and closures</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="equality-and-property-keys.html">← Equality and property keys</a> <a href="prototype-lookup-and-receivers.html">Prototype lookup and receivers →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

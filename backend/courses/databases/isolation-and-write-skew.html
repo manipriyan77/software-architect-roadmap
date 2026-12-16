@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isolation and write skew · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="databases" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Databases &amp; Data Architecture</a></nav>
+<p class="course-eyebrow">SQL execution and data integrity</p><h1>Isolation and write skew</h1>
+<p class="course-intro">A snapshot gives a consistent read view, but two transactions can each observe an invariant and update disjoint rows in a way that breaks it. PostgreSQL Serializable isolation can abort one transaction when concurrent effects cannot be serialized. Applications need to handle serialization failures with whole-transaction retries.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Both read invariant</li><li>Each updates a distinct row</li><li>Isolation detects conflict or allows skew</li><li>Retry safely</li></ol></figure>
+<section><h2>Worked example</h2><p>Seed two on-call rows, Ada and Lin, both enabled. Start two transactions at Repeatable Read, let each count two enabled rows, then update a different row in each transaction. With no additional locking or constraints, both can succeed and leave zero on-call operators.</p><p>Reset the data and repeat at Serializable. Capture SQLSTATE 40001 if one transaction aborts. Retry from the start so the count is recalculated, and decline the change once the retried caller observes only one remaining operator.</p></section>
+<section class="course-exercise"><h2>Try it</h2><p>Two operators independently mark themselves off-call. Reproduce the invariant using two local database sessions.</p>
+<details><summary>Show worked solution</summary><p>Use Serializable with bounded retry, or serialize decisions by locking a common guard row for the invariant. Check that one operator remains available under concurrent execution.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL transaction isolation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="join-grain-and-window-functions.html">← Join grain and window functions</a> <a href="index-access-and-selectivity.html">Index access and selectivity →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

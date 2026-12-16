@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Async cancellation and blocking calls · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Python</p><h1>Async cancellation and blocking calls</h1>
+<p class="course-intro">An async task yields when it awaits an operation that gives control back to the event loop. A blocking call in the loop can stall other tasks. Structured task scopes and cleanup help ensure cancellation reaches child work and resources are released.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Start tasks</li><li>Await nonblocking work</li><li>Deadline cancels group</li><li>Close resources</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Run two independent slow I/O tasks under one deadline. Make one fail and verify the other does not leak.</p>
+<details><summary>Show worked solution</summary><p>Use a task group or a similarly explicit lifetime, then verify both success and cancellation. Put required cleanup in a finally block or context manager and keep blocking work off the loop.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="iterators-generators-and-context-management.html">← Iterators, generators and context management</a> <a href="go-slices-and-backing-arrays.html">Go slices and backing arrays →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

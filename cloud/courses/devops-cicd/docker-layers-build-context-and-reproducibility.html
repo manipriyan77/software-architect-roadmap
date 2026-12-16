@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docker layers, build context and reproducibility · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="devops-cicd" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">DevOps, Git &amp; CI/CD</a></nav>
+<p class="course-eyebrow">Git, build and release</p><h1>Docker layers, build context and reproducibility</h1>
+<p class="course-intro">Docker build cache reuse depends on instructions and their inputs. Copying all source before dependency installation can invalidate the dependency layer for every edit. Multi-stage builds separate toolchains from the runtime image. Keep build context small and record immutable resolved inputs.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Send build context</li><li>Copy dependency files</li><li>Install</li><li>Copy source and build</li><li>Copy runtime output</li></ol></figure>
+<section><h2>Worked example</h2><p>Start with a project that has package.json, a matching package-lock.json and an index.js entry point. Build once, edit index.js, and build again with plain progress output. Compare caching for the npm ci step to a variant in which COPY . . comes before npm ci.</p><p>Check .dockerignore to exclude local dependencies and development artifacts. In a release pipeline, examine the final image digest and deliberately choose how pinned base images receive updates.</p></section>
+<section class="course-exercise"><h2>Try it</h2><p>Edit only application source and compare two builds, one with dependency files copied first.</p>
+<details><summary>Show worked solution</summary><p>Dependency steps should reuse cached inputs when only application source changes. Use a lockfile, a controlled base image version or digest, and confirm the final stage contains only the runtime needs.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.docker.com/build/cache/optimize/">Docker build cache optimization</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="git-history-and-reproducible-release-inputs.html">← Git history and reproducible release inputs</a> <a href="ci-permissions-and-immutable-promotion.html">CI permissions and immutable promotion →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

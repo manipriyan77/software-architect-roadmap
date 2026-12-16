@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route groups, layout lifetime and URL state · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="react-nextjs" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">React &amp; Next.js Engineering</a></nav>
+<p class="course-eyebrow">Next.js application architecture</p><h1>Route groups, layout lifetime and URL state</h1>
+<p class="course-intro">In an App Router application the file tree describes route segments and can group routes without adding a URL segment. Shared layouts let surrounding UI persist during related navigation, which affects local state lifetime. Use route state for shareable values and choose explicit reset points for transient UI.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Resolve file segments</li><li>Mount shared layout</li><li>Switch child route</li><li>Preserve or reset local state</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Build catalog and cart routes that share a header. Identify which state should persist when navigating between them and what must reset on changing a product ID.</p>
+<details><summary>Show worked solution</summary><p>Keep global navigation and its stable state in the shared layout. Treat product editor state as keyed to the record. Put shareable search filters in the URL and cover back and forward navigation.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://react.dev/learn">React Learn</a></li><li><a href="https://nextjs.org/docs">Next.js documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="freshness-and-private-data.html">← Freshness and private data</a> <a href="../../react-nextjs.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

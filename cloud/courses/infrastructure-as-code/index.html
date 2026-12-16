@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Infrastructure as Code (Terraform, CDK, Ansible) · Architect Roadmaps
+    </title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("rm4:theme") || "light";
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+    <link rel="stylesheet" href="../../../assets/courses.css" />
+  </head>
+  <body
+    data-root="../../../"
+    data-area="cloud"
+    data-slug="infrastructure-as-code"
+    data-course="1"
+  >
+    <main id="main">
+      <div class="wrap course">
+        <nav aria-label="Breadcrumb">
+          <a href="../../../courses/index.html">Courses</a> / Cloud
+        </nav>
+        <h1>Infrastructure as Code (Terraform, CDK, Ansible)</h1>
+        <p class="course-intro">
+          Terraform, modules, state, CloudFormation, CDK, Bicep, Ansible,
+          Packer.
+        </p>
+        <div class="course-jump">
+          <a href="#reading-path">Foundations to principal</a>
+          <a href="#chapters">Applied chapters</a>
+          <a href="#mastery">Mastery project</a>
+          <a href="../../infrastructure-as-code.html">Roadmap checklist</a>
+        </div>
+        <h2 id="reading-path">Foundations to principal</h2>
+        <p>
+          Open each lesson in order within a group. Use the roadmap progress
+          controls to mark what you can explain and apply.
+        </p>
+        <details class="course-level">
+          <summary>Beginner</summary>
+          <h3>IaC concepts</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/0.html"
+                >Declarative vs imperative, idempotency, drift, immutable
+                infrastructure</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/1.html"
+                >Terraform install, providers, init/plan/apply/destroy
+                workflow</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/2.html"
+                >HCL syntax: resources, variables, outputs, locals, data
+                sources</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/3.html"
+                >Provisioning a VPC + EC2 + S3 as first exercise</a
+              >
+            </li>
+          </ul>
+        </details>
+        <details class="course-level">
+          <summary>Intermediate</summary>
+          <h3>Terraform core</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/4.html"
+                >Variable types, validation, tfvars, environment variables,
+                sensitive values</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/5.html"
+                >Expressions: for, conditionals, dynamic blocks, count vs
+                for_each, functions</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/6.html"
+                >State: remote backend (S3 + DynamoDB/native locking), state
+                commands, import blocks, moved blocks, taint/replace</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/7.html"
+                >Modules: inputs/outputs, composition, registry, versioning</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/8.html"
+                >Provisioners (and why to avoid), lifecycle rules
+                (create_before_destroy, ignore_changes, prevent_destroy)</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/9.html"
+                >Workspaces vs directory-per-environment vs Terragrunt</a
+              >
+            </li>
+          </ul>
+          <h3>Cloud provisioning</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/10.html"
+                >Terraform AWS: VPC, EC2, ALB, ASG, RDS, S3, IAM, EKS</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/11.html"
+                >Providers for Azure and GCP, Kubernetes and Helm providers</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/12.html"
+                >Terraform Associate certification preparation</a
+              >
+            </li>
+          </ul>
+        </details>
+        <details class="course-level">
+          <summary>Advanced</summary>
+          <h3>Terraform at scale</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/13.html"
+                >Repository layout: monorepo of stacks, live vs modules,
+                blast-radius-aware state splitting</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/14.html"
+                >Module design: stable interfaces, opinionated vs flexible,
+                testing and release process</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/15.html"
+                >Testing: terraform validate/test, tflint, checkov, tfsec/trivy,
+                Terratest, plan assertions</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/16.html"
+                >Policy as code: OPA/Conftest, Sentinel, cloud policy
+                integration</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/17.html"
+                >Workflows: Atlantis, Terraform Cloud/HCP, Spacelift, env0,
+                GitHub Actions with OIDC; drift detection</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/18.html"
+                >Secrets and sensitive data in state, state encryption and
+                access control, OpenTofu differences</a
+              >
+            </li>
+          </ul>
+          <h3>Other tools</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/19.html"
+                >CloudFormation: templates, stacks, StackSets, drift, change
+                sets, custom resources</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/20.html"
+                >AWS CDK (TypeScript/Java): constructs L1-L3, aspects, testing,
+                pipelines</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/21.html"
+                >Azure Bicep/ARM, Pulumi (general-purpose languages), Crossplane
+                (Kubernetes-native IaC)</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/22.html"
+                >Ansible: inventory, playbooks, roles, collections, Vault,
+                dynamic inventory, AWX</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/23.html"
+                >Packer: golden images, Image Builder; cloud-init</a
+              >
+            </li>
+          </ul>
+          <h3>Config management</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/24.html"
+                >Server config vs container-based immutability; when Ansible
+                still matters</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/25.html"
+                >Secrets and parameter distribution (SSM, Vault agent, External
+                Secrets)</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/26.html"
+                >Compliance as code: InSpec, OpenSCAP</a
+              >
+            </li>
+          </ul>
+        </details>
+        <details class="course-level">
+          <summary>Expert / Principal</summary>
+          <h3>Platform-level IaC</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/27.html"
+                >Self-service infrastructure: Terraform modules exposed via
+                Backstage templates, Crossplane compositions</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/28.html"
+                >Account vending and landing-zone automation (AFT, CfCT, Landing
+                Zone Accelerator)</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/29.html"
+                >Multi-cloud IaC strategy, provider version governance, upgrade
+                playbooks</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/30.html"
+                >Cost estimation in PRs (Infracost), tagging enforcement, quota
+                automation</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/31.html"
+                >Disaster recovery for IaC: state backup, repo recovery,
+                bootstrap procedures</a
+              >
+            </li>
+          </ul>
+          <h3>Architect decisions</h3>
+          <ul>
+            <li>
+              <a href="../../learn/infrastructure-as-code/32.html"
+                >Terraform vs CDK vs Pulumi vs Crossplane by organisation and
+                team skills</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/33.html"
+                >State topology and ownership</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/34.html"
+                >Central module platform vs team-owned modules</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/35.html"
+                >Policy gates: advisory vs blocking</a
+              >
+            </li>
+            <li>
+              <a href="../../learn/infrastructure-as-code/36.html"
+                >Handling brownfield infrastructure and import strategy</a
+              >
+            </li>
+          </ul>
+        </details>
+        <h2 id="chapters">Applied chapters</h2>
+        <section class="course-chapter">
+          <h3>Terraform state and change safety</h3>
+          <ol>
+            <li>
+              <a href="configuration-provider-and-state.html"
+                >Configuration, provider and state</a
+              >
+            </li>
+            <li>
+              <a href="module-refactors-and-stable-instances.html"
+                >Module refactors and stable instances</a
+              >
+            </li>
+            <li>
+              <a href="state-locking-and-blast-radius.html"
+                >State locking and blast radius</a
+              >
+            </li>
+          </ol>
+        </section>
+        <section class="course-exercise">
+          <h2 id="mastery">Mastery project</h2>
+          <p>
+            Model a small environment in Terraform with reusable modules, safe
+            state boundaries and a reviewed CI plan.
+          </p>
+          <h3>Evidence of mastery</h3>
+          <p>
+            Show a clean second plan, a documented drift decision and a resource
+            address migration with no unwanted replacement.
+          </p>
+        </section>
+        <h2>Further reading</h2>
+        <ul class="course-references">
+          <li>
+            <a href="https://developer.hashicorp.com/terraform/language"
+              >Terraform language documentation</a
+            >
+          </li>
+        </ul>
+      </div>
+    </main>
+    <script src="../../../assets/manifest.js"></script>
+    <script src="../../../assets/course-index.js"></script>
+    <script src="../../../assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Error budgets and burn rate · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="observability-sre" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Observability &amp; Site Reliability Engineering</a></nav>
+<p class="course-eyebrow">Production signals and targets</p><h1>Error budgets and burn rate</h1>
+<p class="course-intro">An SLO sets an allowed fraction of bad events over a window. Burn rate compares the current observed error fraction to that allowed fraction. Two monitoring windows can distinguish a fast sustained incident from a transient fluctuation.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Count valid and bad events</li><li>Compare to SLO allowance</li><li>Estimate burn</li><li>Alert on sustained impact</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A 99.9% success objective sees 1% bad requests for an hour. Calculate the burn rate and explain the need for a volume threshold.</p>
+<details><summary>Show worked solution</summary><p>The current rate is ten times the budget rate. Use a minimum volume or another deliberate low-volume policy, and choose alerts calibrated to how soon the window&#x27;s error budget would be consumed.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://sre.google/books/">Google SRE books</a></li><li><a href="https://opentelemetry.io/docs/">OpenTelemetry documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="trace-context-and-telemetry-cardinality.html">← Trace context and telemetry cardinality</a> <a href="../../observability-sre.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

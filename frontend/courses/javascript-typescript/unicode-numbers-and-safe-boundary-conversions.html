@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unicode, numbers and safe boundary conversions · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">JavaScript language mechanics</p><h1>Unicode, numbers and safe boundary conversions</h1>
+<p class="course-intro">A JavaScript string uses UTF-16 code units. Its .length can differ from the number of code points and the number of user-perceived characters. Numeric coercion is also easy to misread at a boundary. Large integer identifiers can lose precision if parsed as Number, so preserve identifiers as strings where arithmetic is not required.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Accept raw data</li><li>Identify semantic type</li><li>Validate representable range</li><li>Convert deliberately</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Compare &quot;👋&quot;.length with Array.from(&quot;👋&quot;).length. Then parse and reserialize the ID 9007199254740993 as a Number.</p>
+<details><summary>Show worked solution</summary><p>The wave emoji uses two UTF-16 code units and one code point. A Number cannot faithfully represent that integer. Use validated strings for identifiers or BigInt for integer arithmetic with explicit serialization. For graphemes, use a suitable segmentation API.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/">The Modern JavaScript Tutorial</a></li><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li><li><a href="https://nodejs.org/learn">Node.js Learn</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="es-module-live-bindings-and-cycles.html">← ES module live bindings and cycles</a> <a href="task-and-microtask-scheduling.html">Task and microtask scheduling →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

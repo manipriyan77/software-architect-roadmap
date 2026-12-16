@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxy boundaries and transactions · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="spring-ecosystem" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Spring Boot &amp; Spring Ecosystem</a></nav>
+<p class="course-eyebrow">Spring container and Boot</p><h1>Proxy boundaries and transactions</h1>
+<p class="course-intro">Declarative transaction advice in ordinary proxy mode applies when a call crosses the proxy. An ordinary call from one method to another on the same object can bypass the advice for the called method. Propagation and rollback rules matter only when the requested transaction boundary is actually intercepted.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Caller</li><li>Spring proxy</li><li>Transaction advice</li><li>Service method</li></ol></figure>
+<section><h2>Worked example</h2><p>Add a second integration scenario where an outer transaction writes A, invokes an injected service that writes B in a new transaction, then rolls back. If B commits independently, A disappears and B remains.</p><p>Use a disposable database and assert from a separate transaction after the service call has returned. A surrounding rollback-only test can hide the very behavior under investigation. Record the exception type and proxy mode alongside the observation.</p></section>
+<section class="course-exercise"><h2>Try it</h2><p>An outer method calls an inner method on this, and the inner method requests a separate transaction. How would you test whether the separate boundary exists?</p>
+<details><summary>Show worked solution</summary><p>Use an integration test that tracks commits after an outer rollback. Move the inner operation to an injected service or make the boundary explicit. Check exception and rollback rules with the target Spring configuration.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Declarative transactions with annotations</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="dependency-injection-and-auto-configuration.html">← Dependency injection and auto-configuration</a> <a href="mvc-webflux-and-blocking-boundaries.html">MVC, WebFlux and blocking boundaries →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

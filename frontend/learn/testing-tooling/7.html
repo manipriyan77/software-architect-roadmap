@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Testing Library: queries by role, user-event, async utilities</title>
+    <meta
+      name="description"
+      content="Testing Library encourages tests that interact with the UI the way users do: find things by what a user sees or hears, act through realistic events, and wait for async updates. This makes tests resilient to refactors and nudges you toward accessible markup."
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("rm4:theme") || "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body
+    data-root="../../../"
+    data-area="frontend"
+    data-slug="testing-tooling"
+    data-guide=""
+    data-item="7"
+  >
+    <main>
+      <div class="wrap">
+        <div class="crumb">
+          <a href="../../../index.html">Dashboard</a> /
+          <a href="../../../frontend/index.html">Frontend</a> /
+          <a href="../../testing-tooling.html#i7"
+            >Frontend Testing &amp; Build Tooling</a
+          >
+          / Component testing
+        </div>
+        <section class="hero" style="grid-template-columns: 1fr">
+          <span class="dwg">FRONTEND / TESTING-TOOLING / ITEM 08</span>
+          <div>
+            <h1>
+              Testing Library: queries by role, user-event, async utilities
+            </h1>
+            <p>Intermediate &middot; Component testing</p>
+            <div class="pills">
+              <span class="pill a">3 concepts explained</span
+              ><span class="pill">5 reference links</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <button class="gbtn" id="mark">Mark as understood</button
+              ><a class="gbtn alt" href="../../testing-tooling.html#i7"
+                >&larr; Back to checklist</a
+              >
+            </div>
+          </div>
+        </section>
+        <div class="why">
+          <strong>The big picture.</strong> Testing Library encourages tests
+          that interact with the UI the way users do: find things by what a user
+          sees or hears, act through realistic events, and wait for async
+          updates. This makes tests resilient to refactors and nudges you toward
+          accessible markup.
+        </div>
+        <div class="tb">
+          <div class="tabs">
+            <a class="tab" href="#c0">1. Queries by role</a
+            ><a class="tab" href="#c1">2. user-event</a
+            ><a class="tab" href="#c2">3. Async utilities</a
+            ><a class="tab" href="#try">Try it</a
+            ><a class="tab" href="#refs">Learn more</a>
+          </div>
+        </div>
+        <section class="concept" id="c0">
+          <div class="chead">
+            <span class="num">1</span>
+            <h2>Queries by role</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>getByRole finds elements by their ARIA role and
+            accessible name, such as getByRole(&#x27;button&#x27;, {name:
+            /save/i}). Other queries include getByLabelText, getByText and, as a
+            last resort, getByTestId.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>You find things the way a screen reader user
+            would: &#x27;the button called Save&#x27;, not &#x27;the third div
+            with class btn-primary&#x27;.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 222"
+              role="img"
+              data-steps="4"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Layer 1 of 4 - 1. getByRole  (best: matches how assistive tech sees it)"
+              >
+                <rect
+                  x="10"
+                  y="10"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text x="360.0" y="32.0" text-anchor="middle" class="dg-t">
+                  1. getByRole (best: matches how assistive tech sees it)
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Layer 2 of 4 - 2. getByLabelText / getByPlaceholderText / getByText"
+              >
+                <line
+                  x1="360.0"
+                  y1="45"
+                  x2="360.0"
+                  y2="64"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="10"
+                  y="66"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text x="360.0" y="88.0" text-anchor="middle" class="dg-t">
+                  2. getByLabelText / getByPlaceholderText / getByText
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="3"
+                data-tip="Layer 3 of 4 - 3. getByAltText / getByTitle"
+              >
+                <line
+                  x1="360.0"
+                  y1="101"
+                  x2="360.0"
+                  y2="120"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="10"
+                  y="122"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text x="360.0" y="144.0" text-anchor="middle" class="dg-t">
+                  3. getByAltText / getByTitle
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="4"
+                data-tip="Layer 4 of 4 - 4. getByTestId  (last resort: invisible to users)"
+              >
+                <line
+                  x1="360.0"
+                  y1="157"
+                  x2="360.0"
+                  y2="176"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="10"
+                  y="178"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text x="360.0" y="200.0" text-anchor="middle" class="dg-t">
+                  4. getByTestId (last resort: invisible to users)
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              If you cannot find an element by role, the markup is probably not
+              accessible, which is a real bug.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Reaching for getByTestId or CSS selectors
+            first, which couples tests to implementation.
+          </div>
+        </section>
+        <section class="concept" id="c1">
+          <div class="chead">
+            <span class="num">2</span>
+            <h2>user-event</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>user-event simulates realistic user interactions
+            (click, type, tab, select) by firing the full sequence of browser
+            events, unlike fireEvent which fires one event.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>fireEvent teleports a finger onto a button;
+            user-event moves the mouse, presses down, releases and focuses, like
+            a person.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 232"
+              role="img"
+              data-steps="4"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <line
+                x1="129.33333333333331"
+                y1="44"
+                x2="129.33333333333331"
+                y2="226"
+                class="dg-life"
+              />
+              <rect
+                x="20.0"
+                y="12"
+                width="218.7"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="129.3" y="33.0" text-anchor="middle" class="dg-th">
+                Test
+              </text>
+              <line x1="360.0" y1="44" x2="360.0" y2="226" class="dg-life" />
+              <rect
+                x="250.7"
+                y="12"
+                width="218.7"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="360.0" y="33.0" text-anchor="middle" class="dg-th">
+                user-event
+              </text>
+              <line
+                x1="590.6666666666666"
+                y1="44"
+                x2="590.6666666666666"
+                y2="226"
+                class="dg-life"
+              />
+              <rect
+                x="481.3"
+                y="12"
+                width="218.7"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="590.7" y="33.0" text-anchor="middle" class="dg-th">
+                DOM
+              </text>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Step 1 - Test to user-event - await user.type(input, &#x27;hi&#x27;)"
+              >
+                <text x="244.7" y="68" text-anchor="middle" class="dg-s">
+                  await user.type(input, &#x27;hi&#x27;)
+                </text>
+                <line
+                  x1="129.33333333333331"
+                  y1="72"
+                  x2="357.0"
+                  y2="72"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Step 2 - user-event to DOM - focus, keydown, input, keyup per key"
+              >
+                <text x="475.3" y="84" text-anchor="middle" class="dg-s">
+                  focus, keydown, input, keyup
+                </text>
+                <text x="475.3" y="98" text-anchor="middle" class="dg-s">
+                  per key
+                </text>
+                <line
+                  x1="360.0"
+                  y1="102"
+                  x2="587.6666666666666"
+                  y2="102"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="3"
+                data-tip="Step 3 - Test to user-event - await user.click(button)"
+              >
+                <text x="244.7" y="142" text-anchor="middle" class="dg-s">
+                  await user.click(button)
+                </text>
+                <line
+                  x1="129.33333333333331"
+                  y1="146"
+                  x2="357.0"
+                  y2="146"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="4"
+                data-tip="Step 4 - user-event to DOM - pointerdown, mousedown, focus, click"
+              >
+                <text x="475.3" y="158" text-anchor="middle" class="dg-s">
+                  pointerdown, mousedown, focus,
+                </text>
+                <text x="475.3" y="172" text-anchor="middle" class="dg-s">
+                  click
+                </text>
+                <line
+                  x1="360.0"
+                  y1="176"
+                  x2="587.6666666666666"
+                  y2="176"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+            </svg>
+            <figcaption>
+              Create a user with userEvent.setup() and always await its calls.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Forgetting await, so assertions run before the
+            interaction has finished.
+          </div>
+        </section>
+        <section class="concept" id="c2">
+          <div class="chead">
+            <span class="num">3</span>
+            <h2>Async utilities</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>findBy queries and waitFor retry until an element
+            appears or an assertion passes, handling UI that updates after
+            promises or timers.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>Instead of staring at the oven for exactly 20
+            minutes, you check repeatedly until the cake is ready or give up
+            after a timeout.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 132"
+              role="img"
+              data-steps="2"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="getBy / queryBy - getBy: throws if missing, immediate; queryBy: returns null, use to assert absence"
+              >
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="112"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="181.5" y="31.0" text-anchor="middle" class="dg-th">
+                  getBy / queryBy
+                </text>
+                <rect x="20.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="60" text-anchor="start" class="dg-t">
+                  getBy: throws if missing, immediate
+                </text>
+                <rect x="20.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="84" text-anchor="start" class="dg-t">
+                  queryBy: returns null, use to assert absence
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="findBy / waitFor - findBy: waits for element to appear; waitFor: retries an assertion callback; Default timeout is about 1 second"
+              >
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="112"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="538.5" y="31.0" text-anchor="middle" class="dg-th">
+                  findBy / waitFor
+                </text>
+                <rect x="377.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="60" text-anchor="start" class="dg-t">
+                  findBy: waits for element to appear
+                </text>
+                <rect x="377.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="84" text-anchor="start" class="dg-t">
+                  waitFor: retries an assertion callback
+                </text>
+                <rect x="377.0" y="100" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="108" text-anchor="start" class="dg-t">
+                  Default timeout is about 1 second
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              Use findBy for appearance and waitForElementToBeRemoved for
+              disappearance.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Wrapping many assertions or side effects inside
+            waitFor, which can run repeatedly. Keep it to a single assertion.
+          </div>
+        </section>
+        <h2 class="sec" id="try">Try it yourself</h2>
+        <div class="card">
+          <p style="margin: 0">
+            Write a React (or any framework) login form test: render, await
+            user.type into getByLabelText(&#x27;Email&#x27;), click
+            getByRole(&#x27;button&#x27;, {name: /sign in/i}), then await
+            screen.findByText(&#x27;Welcome&#x27;). Use
+            screen.logTestingPlaygroundURL() to explore queries.
+          </p>
+        </div>
+        <h2 class="sec" id="refs">Learn more: reference links</h2>
+        <div class="card">
+          <ul class="refs">
+            <li>
+              <a
+                href="https://testing-library.com/docs/queries/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Testing Library: About queries</a
+              ><span>Testing Library</span>
+            </li>
+            <li>
+              <a
+                href="https://testing-library.com/docs/user-event/intro"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Testing Library: user-event</a
+              ><span>Testing Library</span>
+            </li>
+            <li>
+              <a
+                href="https://testing-library.com/docs/dom-testing-library/api-async"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Testing Library: Async methods</a
+              ><span>Testing Library</span>
+            </li>
+            <li>
+              <a
+                href="https://testing-library.com/docs/guiding-principles"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Testing Library: Guiding principles</a
+              ><span>Testing Library</span>
+            </li>
+            <li>
+              <a
+                href="https://kentcdodds.com/blog/common-mistakes-with-react-testing-library"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Common mistakes with React Testing Library</a
+              ><span>Kent C. Dodds</span>
+            </li>
+          </ul>
+          <p class="note" style="margin-top: 12px">
+            Links point to official or widely used documentation. They were
+            written from memory and not opened or checked by Claude, so a page
+            may have moved. If one is broken, search the site name plus the
+            topic.
+          </p>
+        </div>
+        <div class="nav">
+          <a href="6.html"
+            ><small>&larr; Previous</small>Linting and formatting in CI</a
+          ><a class="r" href="8.html"
+            ><small>Next &rarr;</small>Testing hooks, context, forms, routing</a
+          >
+        </div>
+        <p class="note">
+          Explanations and diagrams were written by Claude from general
+          engineering knowledge, not copied from the links above. Use the links
+          to verify details and go deeper.
+        </p>
+      </div>
+    </main>
+    <script src="../../../assets/manifest.js"></script>
+    <script src="../../../assets/app.js"></script>
+  </body>
+</html>

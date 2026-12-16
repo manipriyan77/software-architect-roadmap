@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equality, hashing and collection invariants · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="java-core" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Java Core, Concurrency &amp; JVM</a></nav>
+<p class="course-eyebrow">Language and library contracts</p><h1>Equality, hashing and collection invariants</h1>
+<p class="course-intro">Hash collections assume equal keys have equal hash codes. A mutable key whose equality fields change after insertion can become unreachable by normal lookup. The collection keeps the entry placed using the old hash while the key now reports another hash.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Hash key</li><li>Locate bucket</li><li>Check equality</li><li>Return entry</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Put an object keyed by mutable email into a HashSet, change the email, and try looking it up again.</p>
+<details><summary>Show worked solution</summary><p>Lookup can fail even though iteration still shows the entry. Prefer immutable key records or a stable identifier. Test equal objects and their hash codes together.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://dev.java/learn/">Java tutorials and JVM tools</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="overload-selection-and-dynamic-dispatch.html">← Overload selection and dynamic dispatch</a> <a href="generics-and-the-erased-runtime.html">Generics and the erased runtime →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

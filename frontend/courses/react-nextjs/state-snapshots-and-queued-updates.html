@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State snapshots and queued updates · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="react-nextjs" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">React &amp; Next.js Engineering</a></nav>
+<p class="course-eyebrow">React rendering and effects</p><h1>State snapshots and queued updates</h1>
+<p class="course-intro">Each render observes its own state snapshot. An event handler can enqueue several updates while still reading the same captured value. An updater function instead receives the value produced by earlier updates in the queue.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Render captures count</li><li>Event queues changes</li><li>React processes queue</li><li>Next render</li></ol></figure>
+<section><h2>Worked example</h2><p>For a starting count of 0, the direct calls queue replace with 1 three times. The updater calls instead queue three functions. Reduce that queue manually: 0 becomes 1, then 2, then 3.</p><p>A mixed queue is a useful debugging technique. Sketch what happens with setCount(5), then setCount(n =&gt; n + 1), then setCount(0). Each replacement ignores the previous value, so the final state is 0.</p></section>
+<section class="course-exercise"><h2>Try it</h2><p>Starting at zero, compare three setCount(count + 1) calls with three setCount(c =&gt; c + 1) calls in one click handler.</p>
+<details><summary>Show worked solution</summary><p>The replacements request the same number, giving 1. The updater functions compose, giving 3. Keep updater functions pure.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://react.dev/learn/queueing-a-series-of-state-updates">Queueing a series of state updates</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="keys-identity-and-resetting-state.html">Keys, identity and resetting state →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

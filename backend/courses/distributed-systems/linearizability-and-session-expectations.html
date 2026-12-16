@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linearizability and session expectations · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="distributed-systems" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Distributed Systems &amp; Microservices</a></nav>
+<p class="course-eyebrow">Consistency and failure</p><h1>Linearizability and session expectations</h1>
+<p class="course-intro">Linearizability requires operations to appear to take effect at a single instant between invocation and response, respecting real-time order. A read served by a lagging replica after a successful write can violate this property. Different workflows can require different guarantees.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Complete write</li><li>Replica lags</li><li>Read lands on replica</li><li>Compare observed ordering</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A user changes their display name and immediately refreshes the page. Can a read from any replica satisfy expectations?</p>
+<details><summary>Show worked solution</summary><p>It can fail read-your-writes. Route that session to a sufficiently up-to-date replica, use a suitable version token, or read the authoritative member. Decide separately which workloads require full linearizability.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://pdos.csail.mit.edu/6.824/">MIT Distributed Systems</a></li><li><a href="https://sre.google/books/">Google SRE books</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="retry-amplification-and-deadlines.html">Retry amplification and deadlines →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

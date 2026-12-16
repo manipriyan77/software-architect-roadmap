@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File descriptors, lifetimes and backpressure · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="linux-networking" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Linux &amp; Networking Foundations</a></nav>
+<p class="course-eyebrow">Linux runtime</p><h1>File descriptors, lifetimes and backpressure</h1>
+<p class="course-intro">A file descriptor is a process-local handle to an open file, pipe or socket. A leaked descriptor can exhaust the process limit. A pipe reader sees end-of-file only when all write-side descriptors are closed, so an inherited descriptor can keep a consumer waiting even when the producer exits.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Open pipe</li><li>Inherit descriptors</li><li>Close writer copies</li><li>Reader sees EOF</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Sketch a parent, a writer child and a reader child. Identify which descriptors each process should close after forking.</p>
+<details><summary>Show worked solution</summary><p>Each process closes every pipe end it will not use. In particular the parent and reader must release unused writer ends or EOF can be delayed. Inspect descriptors in a local fixture to validate the expected ownership.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.kernel.org/doc/html/latest/">Linux kernel documentation</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web">MDN web and HTTP references</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="limits-cgroups-and-container-symptoms.html">Limits, cgroups and container symptoms →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

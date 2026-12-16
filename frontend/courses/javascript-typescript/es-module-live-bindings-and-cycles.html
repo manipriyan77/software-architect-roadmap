@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ES module live bindings and cycles · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">JavaScript language mechanics</p><h1>ES module live bindings and cycles</h1>
+<p class="course-intro">In an ES module an imported binding refers to the exporting module&#x27;s binding. Its value can change if the exporter changes it, while the importer cannot reassign the import. Cycles are legal but a top-level read of a binding that has not initialized can throw.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Discover module graph</li><li>Link exports and imports</li><li>Evaluate dependencies</li><li>Read live value</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Create two modules. Export a mutable counter and an increment function, then log the counter before and after calling the function in the importer. Add a third module that reads from a cycle.</p>
+<details><summary>Show worked solution</summary><p>The importer sees the incremented counter. A cyclic top-level access can fail depending on evaluation order and declaration kind. Move shared values or functions to an independent module, or defer reading until initialization completes.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/">The Modern JavaScript Tutorial</a></li><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li><li><a href="https://nodejs.org/learn">Node.js Learn</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="iterators-generators-and-cleanup.html">← Iterators, generators and cleanup</a> <a href="unicode-numbers-and-safe-boundary-conversions.html">Unicode, numbers and safe boundary conversions →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

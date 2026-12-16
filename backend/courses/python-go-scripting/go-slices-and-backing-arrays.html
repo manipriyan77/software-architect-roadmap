@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go slices and backing arrays · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Go and shell</p><h1>Go slices and backing arrays</h1>
+<p class="course-intro">A slice contains a reference to a backing array, a length and a capacity. Two slices can refer to the same array, and appending within capacity can overwrite a location visible elsewhere. Appending beyond capacity requires new storage.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Slice shares array</li><li>Append within capacity</li><li>Aliased view observes write</li></ol></figure>
+<section><h2>Worked example</h2><pre><code>a := []int{1, 2, 3}
+b := append(a[:1], 9)
+fmt.Println(a, b)</code></pre></section>
+<section class="course-exercise"><h2>Try it</h2><p>Start from [1, 2, 3], take a slice containing only the first element, and append 9. Predict the original second value.</p>
+<details><summary>Show worked solution</summary><p>With spare capacity, the append can reuse the backing array and change the original second element to 9. Copy at ownership boundaries when isolation is needed.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="async-cancellation-and-blocking-calls.html">← Async cancellation and blocking calls</a> <a href="go-interface-values-and-cancellation.html">Go interface values and cancellation →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

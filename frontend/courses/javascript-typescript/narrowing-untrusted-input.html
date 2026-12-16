@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narrowing untrusted input · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">TypeScript type system and contracts</p><h1>Narrowing untrusted input</h1>
+<p class="course-intro">TypeScript types disappear at runtime, so a response cast with as still contains whatever the server sent. Starting with unknown makes the program establish facts first. A discriminator allows the compiler to narrow a union, but the program must still validate an external discriminator before treating the value as trusted.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Network JSON</li><li>Unknown</li><li>Runtime checks</li><li>Narrow domain type</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Implement a decoder for a union of queued and completed jobs. A completed job must include a nonempty result ID.</p>
+<details><summary>Show worked solution</summary><p>Validate that the input is a non-null object, inspect its discriminator, and check branch-specific fields. Construct a typed domain value only after success. Test malformed and future discriminator values.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/">The Modern JavaScript Tutorial</a></li><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li><li><a href="https://nodejs.org/learn">Node.js Learn</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="node-js-streams-and-backpressure.html">← Node.js streams and backpressure</a> <a href="generic-inference-and-variance.html">Generic inference and variance →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML parsing and the live DOM · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="web-fundamentals" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Web Fundamentals: HTML, CSS &amp; Responsive Design</a></nav>
+<p class="course-eyebrow">HTML and the browser</p><h1>HTML parsing and the live DOM</h1>
+<p class="course-intro">The HTML parser builds a tree and can insert elements missing from your source. The browser also applies error-recovery rules, so inspecting the resulting tree gives different evidence from reading View Source. For example, a table row written directly inside a table in HTML source is usually nested inside an implicit tbody in the parsed tree.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>HTML response</li><li>Tokenization</li><li>Tree construction</li><li>Live DOM</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Write a table with a tr directly inside it and predict whether table &gt; tr matches after page load.</p>
+<details><summary>Show worked solution</summary><p>Inspect the table in DevTools or run document.querySelector(&quot;table &gt; tr&quot;). The parser supplies tbody, so this selector does not match the parsed row. Check table.rows or select table &gt; tbody &gt; tr when that structure is intentional.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developer.mozilla.org/en-US/docs/Web">MDN web platform guides</a></li><li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG standards and supporting documents</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="native-forms-and-successful-controls.html">Native forms and successful controls →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

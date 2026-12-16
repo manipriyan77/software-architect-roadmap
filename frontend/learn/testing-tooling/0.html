@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Test pyramid vs trophy, what to test and what not to test</title>
+    <meta
+      name="description"
+      content="A test suite is an investment: each test costs time to write, run and maintain, and pays back by catching bugs. The pyramid and the trophy are two mental models for where to spend that investment, and knowing what not to test is half the skill."
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("rm4:theme") || "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body
+    data-root="../../../"
+    data-area="frontend"
+    data-slug="testing-tooling"
+    data-guide=""
+    data-item="0"
+  >
+    <main>
+      <div class="wrap">
+        <div class="crumb">
+          <a href="../../../index.html">Dashboard</a> /
+          <a href="../../../frontend/index.html">Frontend</a> /
+          <a href="../../testing-tooling.html#i0"
+            >Frontend Testing &amp; Build Tooling</a
+          >
+          / Testing basics
+        </div>
+        <section class="hero" style="grid-template-columns: 1fr">
+          <span class="dwg">FRONTEND / TESTING-TOOLING / ITEM 01</span>
+          <div>
+            <h1>Test pyramid vs trophy, what to test and what not to test</h1>
+            <p>Beginner &middot; Testing basics</p>
+            <div class="pills">
+              <span class="pill a">3 concepts explained</span
+              ><span class="pill">5 reference links</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <button class="gbtn" id="mark">Mark as understood</button
+              ><a class="gbtn alt" href="../../testing-tooling.html#i0"
+                >&larr; Back to checklist</a
+              >
+            </div>
+          </div>
+        </section>
+        <div class="why">
+          <strong>The big picture.</strong> A test suite is an investment: each
+          test costs time to write, run and maintain, and pays back by catching
+          bugs. The pyramid and the trophy are two mental models for where to
+          spend that investment, and knowing what not to test is half the skill.
+        </div>
+        <figure class="fg">
+          <div class="dctl">
+            <button data-a="play">&#9654; Play</button
+            ><button data-a="step">Step &rsaquo;</button
+            ><button data-a="reset">&#8634; Reset</button
+            ><span class="dstat"
+              >Hover a box for details. Click a box to highlight its term in the
+              text.</span
+            >
+          </div>
+          <svg
+            class="dg"
+            viewBox="0 0 720 156"
+            role="img"
+            data-steps="2"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="dg-head" />
+              </marker>
+            </defs>
+            <g
+              class="u"
+              data-s="1"
+              data-tip="Pyramid - Many unit tests (fast, cheap); Some integration tests; Few E2E tests (slow, fragile)"
+            >
+              <rect
+                x="10.0"
+                y="10"
+                width="343.0"
+                height="136"
+                rx="3"
+                class="dg-box2"
+              />
+              <rect
+                x="10.0"
+                y="10"
+                width="343.0"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="181.5" y="31.0" text-anchor="middle" class="dg-th">
+                Pyramid
+              </text>
+              <rect x="20.0" y="52" width="6" height="6" class="dg-dot" />
+              <text x="34.0" y="60" text-anchor="start" class="dg-t">
+                Many unit tests (fast, cheap)
+              </text>
+              <rect x="20.0" y="76" width="6" height="6" class="dg-dot" />
+              <text x="34.0" y="84" text-anchor="start" class="dg-t">
+                Some integration tests
+              </text>
+              <rect x="20.0" y="100" width="6" height="6" class="dg-dot" />
+              <text x="34.0" y="108" text-anchor="start" class="dg-t">
+                Few E2E tests (slow, fragile)
+              </text>
+            </g>
+            <g
+              class="u"
+              data-s="2"
+              data-tip="Trophy - Static analysis at the base; Few unit tests; MOST integration/component tests; Few E2E tests"
+            >
+              <rect
+                x="367.0"
+                y="10"
+                width="343.0"
+                height="136"
+                rx="3"
+                class="dg-box2"
+              />
+              <rect
+                x="367.0"
+                y="10"
+                width="343.0"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="538.5" y="31.0" text-anchor="middle" class="dg-th">
+                Trophy
+              </text>
+              <rect x="377.0" y="52" width="6" height="6" class="dg-dot" />
+              <text x="391.0" y="60" text-anchor="start" class="dg-t">
+                Static analysis at the base
+              </text>
+              <rect x="377.0" y="76" width="6" height="6" class="dg-dot" />
+              <text x="391.0" y="84" text-anchor="start" class="dg-t">
+                Few unit tests
+              </text>
+              <rect x="377.0" y="100" width="6" height="6" class="dg-dot" />
+              <text x="391.0" y="108" text-anchor="start" class="dg-t">
+                MOST integration/component tests
+              </text>
+              <rect x="377.0" y="124" width="6" height="6" class="dg-dot" />
+              <text x="391.0" y="132" text-anchor="start" class="dg-t">
+                Few E2E tests
+              </text>
+            </g>
+          </svg>
+          <figcaption>
+            Both shapes agree E2E tests should be few; they differ on whether
+            unit or integration tests carry the bulk.
+          </figcaption>
+        </figure>
+        <div class="tb">
+          <div class="tabs">
+            <a class="tab" href="#c0">1. Test pyramid</a
+            ><a class="tab" href="#c1">2. Testing trophy</a
+            ><a class="tab" href="#c2">3. What to test and what not to test</a
+            ><a class="tab" href="#try">Try it</a
+            ><a class="tab" href="#refs">Learn more</a>
+          </div>
+        </div>
+        <section class="concept" id="c0">
+          <div class="chead">
+            <span class="num">1</span>
+            <h2>Test pyramid</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>The test pyramid says to write many small, fast
+            unit tests, fewer integration tests and very few end-to-end tests,
+            because cost and flakiness grow as tests cover more of the system.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>Think of checking a car factory: testing each
+            bolt is quick and cheap, test-driving every finished car is slow and
+            expensive. You do a lot of the first and a little of the second.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 166"
+              role="img"
+              data-steps="3"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Layer 1 of 3 - E2E: few, slow, closest to real users"
+              >
+                <rect
+                  x="10"
+                  y="10"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text x="360.0" y="32.0" text-anchor="middle" class="dg-t">
+                  E2E: few, slow, closest to real users
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Layer 2 of 3 - Integration / component: some, medium speed"
+              >
+                <line
+                  x1="360.0"
+                  y1="45"
+                  x2="360.0"
+                  y2="64"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="10"
+                  y="66"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text x="360.0" y="88.0" text-anchor="middle" class="dg-t">
+                  Integration / component: some, medium speed
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="3"
+                data-tip="Layer 3 of 3 - Unit: many, milliseconds each, very precise failures"
+              >
+                <line
+                  x1="360.0"
+                  y1="101"
+                  x2="360.0"
+                  y2="120"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="10"
+                  y="122"
+                  width="700"
+                  height="34"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text x="360.0" y="144.0" text-anchor="middle" class="dg-t">
+                  Unit: many, milliseconds each, very precise failures
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              Moving up the pyramid you gain realism but lose speed, precision
+              and stability.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>The &#x27;ice cream cone&#x27; anti-pattern:
+            mostly manual and E2E tests with few unit tests, giving a slow and
+            flaky pipeline.
+          </div>
+        </section>
+        <section class="concept" id="c1">
+          <div class="chead">
+            <span class="num">2</span>
+            <h2>Testing trophy</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>The testing trophy (popularised by Kent C. Dodds)
+            puts static analysis at the base and favours integration tests that
+            exercise several units together the way users use them, with few
+            unit and E2E tests.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>For UI code, a button test that renders the
+            form, types, clicks and checks the result tells you more than
+            testing a tiny helper in isolation, and it does not break when you
+            refactor internals.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 76"
+              role="img"
+              data-steps="4"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Step 1 of 4 - Static - TypeScript, ESLint"
+              >
+                <rect
+                  x="12.0"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text
+                  x="84.8"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Static
+                </text>
+                <text x="84.8" y="51.0" text-anchor="middle" class="dg-t">
+                  TypeScript, ESLint
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Step 2 of 4 - Unit - few, pure logic"
+              >
+                <line
+                  x1="159.5"
+                  y1="38.0"
+                  x2="192.5"
+                  y2="38.0"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="195.5"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text
+                  x="268.2"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Unit
+                </text>
+                <text x="268.2" y="51.0" text-anchor="middle" class="dg-t">
+                  few, pure logic
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="3"
+                data-tip="Step 3 of 4 - Integration - most of the value"
+              >
+                <line
+                  x1="343.0"
+                  y1="38.0"
+                  x2="376.0"
+                  y2="38.0"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="379.0"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text
+                  x="451.8"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Integration
+                </text>
+                <text x="451.8" y="51.0" text-anchor="middle" class="dg-t">
+                  most of the value
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="4"
+                data-tip="Step 4 of 4 - E2E - critical journeys"
+              >
+                <line
+                  x1="526.5"
+                  y1="38.0"
+                  x2="559.5"
+                  y2="38.0"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="562.5"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text
+                  x="635.2"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  E2E
+                </text>
+                <text x="635.2" y="51.0" text-anchor="middle" class="dg-t">
+                  critical journeys
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              The trophy trades some speed for confidence: tests resemble real
+              usage, so passing tests mean more.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Treating the shape as a rule. Pick the mix by
+            where your bugs actually come from.
+          </div>
+        </section>
+        <section class="concept" id="c2">
+          <div class="chead">
+            <span class="num">3</span>
+            <h2>What to test and what not to test</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>Test behaviour users or callers depend on: business
+            rules, edge cases, error paths and critical journeys. Avoid testing
+            implementation details, third-party libraries and trivial code.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>Test what the app promises, not how it does it.
+            If you rename a private variable and a test fails, that test was
+            watching the wrong thing.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 156"
+              role="img"
+              data-steps="2"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Worth testing - Business logic and calculations; Validation and error states; Critical journeys: login, checkout; Bugs you have already fixed (regression)"
+              >
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="136"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="181.5" y="31.0" text-anchor="middle" class="dg-th">
+                  Worth testing
+                </text>
+                <rect x="20.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="60" text-anchor="start" class="dg-t">
+                  Business logic and calculations
+                </text>
+                <rect x="20.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="84" text-anchor="start" class="dg-t">
+                  Validation and error states
+                </text>
+                <rect x="20.0" y="100" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="108" text-anchor="start" class="dg-t">
+                  Critical journeys: login, checkout
+                </text>
+                <rect x="20.0" y="124" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="132" text-anchor="start" class="dg-t">
+                  Bugs you have already fixed (regression)
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Usually not worth it - Internal state or method calls; Framework or library behaviour; Pure markup with no logic; Exact CSS values"
+              >
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="136"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="538.5" y="31.0" text-anchor="middle" class="dg-th">
+                  Usually not worth it
+                </text>
+                <rect x="377.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="60" text-anchor="start" class="dg-t">
+                  Internal state or method calls
+                </text>
+                <rect x="377.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="84" text-anchor="start" class="dg-t">
+                  Framework or library behaviour
+                </text>
+                <rect x="377.0" y="100" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="108" text-anchor="start" class="dg-t">
+                  Pure markup with no logic
+                </text>
+                <rect x="377.0" y="124" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="132" text-anchor="start" class="dg-t">
+                  Exact CSS values
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              A good test fails only when behaviour a user cares about is
+              broken.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Chasing 100 percent coverage by testing getters
+            and constants, which makes refactoring painful without finding bugs.
+          </div>
+        </section>
+        <h2 class="sec" id="try">Try it yourself</h2>
+        <div class="card">
+          <p style="margin: 0">
+            Pick a small feature you know (for example a login form). List ten
+            things that could go wrong, then label each one unit, integration or
+            E2E according to the cheapest test that would catch it. Notice how
+            few need E2E.
+          </p>
+        </div>
+        <h2 class="sec" id="refs">Learn more: reference links</h2>
+        <div class="card">
+          <ul class="refs">
+            <li>
+              <a
+                href="https://martinfowler.com/articles/practical-test-pyramid.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >The Practical Test Pyramid</a
+              ><span>martinfowler.com</span>
+            </li>
+            <li>
+              <a
+                href="https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications"
+                target="_blank"
+                rel="noopener noreferrer"
+                >The Testing Trophy and Testing Classifications</a
+              ><span>Kent C. Dodds</span>
+            </li>
+            <li>
+              <a
+                href="https://kentcdodds.com/blog/write-tests"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Write tests. Not too many. Mostly integration.</a
+              ><span>Kent C. Dodds</span>
+            </li>
+            <li>
+              <a
+                href="https://martinfowler.com/bliki/TestPyramid.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Test Pyramid (bliki)</a
+              ><span>martinfowler.com</span>
+            </li>
+            <li>
+              <a
+                href="https://testing.googleblog.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Google Testing Blog</a
+              ><span>Google</span>
+            </li>
+          </ul>
+          <p class="note" style="margin-top: 12px">
+            Links point to official or widely used documentation. They were
+            written from memory and not opened or checked by Claude, so a page
+            may have moved. If one is broken, search the site name plus the
+            topic.
+          </p>
+        </div>
+        <div class="nav">
+          <span></span
+          ><a class="r" href="1.html"
+            ><small>Next &rarr;</small>Jest/Vitest: assertions, mocks, spies,
+            timers, snapshots</a
+          >
+        </div>
+        <p class="note">
+          Explanations and diagrams were written by Claude from general
+          engineering knowledge, not copied from the links above. Use the links
+          to verify details and go deeper.
+        </p>
+      </div>
+    </main>
+    <script src="../../../assets/manifest.js"></script>
+    <script src="../../../assets/app.js"></script>
+  </body>
+</html>

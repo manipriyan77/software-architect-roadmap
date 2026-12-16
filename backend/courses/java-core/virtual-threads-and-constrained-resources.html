@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual threads and constrained resources · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="java-core" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Java Core, Concurrency &amp; JVM</a></nav>
+<p class="course-eyebrow">Concurrency and diagnostics</p><h1>Virtual threads and constrained resources</h1>
+<p class="course-intro">Virtual threads make a thread-per-request model practical for many blocking workloads. CPU, database connections and downstream quotas remain bounded. A high number of in-flight requests can build a queue at a resource pool even if thread creation is cheap.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Accept request</li><li>Acquire dependency capacity</li><li>Wait or execute</li><li>Release capacity</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Model 1,000 concurrent requests and a pool of 20 database connections. Decide where to limit concurrency and what to measure.</p>
+<details><summary>Show worked solution</summary><p>Bound admission or database-facing work and set deadlines for acquiring the connection. Record pool wait time, active connections and request latency at a steady offered load. Validate on the target JDK.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://dev.java/learn/">Java tutorials and JVM tools</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="visibility-and-atomicity.html">← Visibility and atomicity</a> <a href="jvm-allocation-and-pause-investigation.html">JVM allocation and pause investigation →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

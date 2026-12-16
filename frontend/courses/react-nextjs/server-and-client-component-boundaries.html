@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Server and client component boundaries · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="react-nextjs" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">React &amp; Next.js Engineering</a></nav>
+<p class="course-eyebrow">Next.js application architecture</p><h1>Server and client component boundaries</h1>
+<p class="course-intro">In the App Router, server components can read server resources and compose client components. The client boundary brings its dependency graph into the client build and passes supported serializable data across the boundary. Keep interactive islands close to where interaction is required.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Server reads data</li><li>Pass public display model</li><li>Client island hydrates</li><li>User interacts</li></ol></figure>
+<section><h2>Worked example</h2><p>Imagine app/catalog/page rendering a list with a server-side catalog client. Each product row includes a QuantityStepper client component that accepts a public product ID and an initial number. The catalog client remains reachable only from the server-side module graph.</p><p>Inspect the browser&#x27;s loaded scripts and network requests after moving more of the page into the client boundary. Compare interaction behavior, verify no sensitive server data is passed as props, and check which UI remains useful before client hydration finishes.</p></section>
+<section class="course-exercise"><h2>Try it</h2><p>Design a product page with a server-fetched catalog, a quantity control and search filters. Identify what needs client-side JavaScript.</p>
+<details><summary>Show worked solution</summary><p>Keep catalog reads and broad layout on the server. Give small controls local client state, and use URL state for filters that must survive reloads. Pass a public display model rather than the server data object.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://nextjs.org/docs/app/getting-started/server-and-client-components">Server and Client Components</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="suspense-boundaries-and-streaming.html">← Suspense boundaries and streaming</a> <a href="freshness-and-private-data.html">Freshness and private data →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

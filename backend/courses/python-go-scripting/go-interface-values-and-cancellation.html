@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go interface values and cancellation · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Go and shell</p><h1>Go interface values and cancellation</h1>
+<p class="course-intro">An interface value carries a dynamic type and value. A typed nil pointer stored in an interface can leave the interface itself non-nil. Separately, context propagates cancellation signals across calls only when each caller observes or passes it down.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Set interface return value</li><li>Check dynamic type</li><li>Propagate context</li><li>Release work when canceled</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Return a typed nil pointer as an error and compare that result to nil. Then design a service call that stops when its request context is canceled.</p>
+<details><summary>Show worked solution</summary><p>Return an untyped nil error on success so the interface has no dynamic type. Pass the context to downstream I/O, and give every goroutine a reason to exit and a way to report completion.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="go-slices-and-backing-arrays.html">← Go slices and backing arrays</a> <a href="shell-expansion-and-reliable-automation.html">Shell expansion and reliable automation →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

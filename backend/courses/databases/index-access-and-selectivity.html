@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Index access and selectivity · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="databases" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Databases &amp; Data Architecture</a></nav>
+<p class="course-eyebrow">SQL execution and data integrity</p><h1>Index access and selectivity</h1>
+<p class="course-intro">A query planner compares expected work for sequential and indexed access. An index can narrow reads or supply ordering, but loading many heap pages can be more costly than a scan. Estimates depend on table statistics and data distributions. Inspect actual execution on a representative dataset.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Predicate and sort</li><li>Estimate cardinality</li><li>Select plan</li><li>Compare actual rows</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Query the latest 20 orders for one customer. Propose an index and compare plans for an active and inactive customer.</p>
+<details><summary>Show worked solution</summary><p>Try an index on customer_id followed by created_at, and include a deterministic tie-breaker when needed. Compare actual rows and buffer activity. Account for added write and storage cost.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.postgresql.org/docs/current/">PostgreSQL documentation</a></li><li><a href="https://redis.io/docs/latest/">Redis documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="isolation-and-write-skew.html">← Isolation and write skew</a> <a href="redis-cache-consistency.html">Redis cache consistency →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

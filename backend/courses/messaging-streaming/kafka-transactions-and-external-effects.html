@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kafka transactions and external effects · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="messaging-streaming" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Messaging &amp; Event Streaming (Kafka, RabbitMQ)</a></nav>
+<p class="course-eyebrow">Stream delivery and recovery</p><h1>Kafka transactions and external effects</h1>
+<p class="course-intro">Kafka transactions can coordinate Kafka record publication with consumed offsets in a consume-transform-produce flow configured for that behavior. The same transaction cannot automatically commit an external database or send an email atomically. Design destination idempotency or an explicit outbox for those side effects.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Read input</li><li>Write derived records</li><li>Commit records and offsets</li><li>Verify consumer isolation</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A Kafka processor writes to an output topic and sends an email. Identify the outcomes when the process stops after each action.</p>
+<details><summary>Show worked solution</summary><p>Make the Kafka transformation transactional where appropriate. Move email creation to a durable workflow with a stable delivery identifier and a replay strategy. Test failures between boundaries.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kafka.apache.org/documentation/">Apache Kafka documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="event-time-and-watermarks.html">← Event time and watermarks</a> <a href="../../messaging-streaming.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

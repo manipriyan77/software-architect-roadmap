@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessible names and focus recovery · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="web-fundamentals" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Web Fundamentals: HTML, CSS &amp; Responsive Design</a></nav>
+<p class="course-eyebrow">CSS layout and accessibility</p><h1>Accessible names and focus recovery</h1>
+<p class="course-intro">The accessible name identifies an interactive control in the accessibility tree. Focus determines where keyboard input goes. A dialog can have a correct name while still losing users if focus stays behind it or fails to return to the opener after closing.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Open dialog</li><li>Focus inside</li><li>Complete or cancel</li><li>Restore focus</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Build a modal with a descriptive heading and verify the whole interaction with only Tab, Shift+Tab and Escape.</p>
+<details><summary>Show worked solution</summary><p>Tie the dialog name to its visible heading, choose an appropriate initial focus target, and check focus returns to the opener or a logical successor. Inspect the accessibility tree as well as the visible page.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developer.mozilla.org/en-US/docs/Web">MDN web platform guides</a></li><li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG standards and supporting documents</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="flex-and-grid-intrinsic-sizing.html">← Flex and grid intrinsic sizing</a> <a href="../../web-fundamentals.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

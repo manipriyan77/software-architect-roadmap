@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MVC, WebFlux and blocking boundaries · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="spring-ecosystem" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Spring Boot &amp; Spring Ecosystem</a></nav>
+<p class="course-eyebrow">Spring container and Boot</p><h1>MVC, WebFlux and blocking boundaries</h1>
+<p class="course-intro">Spring MVC and WebFlux expose different concurrency models. Nonblocking request handling only helps when the work and dependencies respect the execution model. Blocking database or file operations can occupy a reactive event loop and degrade unrelated requests.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Accept request</li><li>Pick execution model</li><li>Call data dependency</li><li>Apply resource limits</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A reactive endpoint calls blocking JDBC inside a mapping function. Compare keeping a blocking stack with introducing a bounded bridge.</p>
+<details><summary>Show worked solution</summary><p>A blocking stack can be simpler for a primarily blocking workload. If bridging, isolate blocking work under an explicit bounded scheduler and verify concurrency limits and tail behavior. Test cancellation at each external boundary.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.spring.io/spring-framework/reference/">Spring Framework Reference</a></li><li><a href="https://docs.spring.io/spring-boot/reference/">Spring Boot Reference</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="proxy-boundaries-and-transactions.html">← Proxy boundaries and transactions</a> <a href="jpa-fetch-plans-and-n-1-queries.html">JPA fetch plans and N+1 queries →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

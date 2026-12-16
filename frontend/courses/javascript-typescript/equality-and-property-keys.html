@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equality and property keys · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">JavaScript language mechanics</p><h1>Equality and property keys</h1>
+<p class="course-intro">JavaScript uses several equality relations. Strict equality treats NaN as unequal to itself, while Object.is treats two NaN values as equal and distinguishes signed zeros. Map and Set use SameValueZero, which groups signed zeros and treats NaN as equal to NaN. Choose the relation that matches your domain&#x27;s definition of identity.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Input values</li><li>Equality relation</li><li>Match or distinct key</li></ol></figure>
+<section><h2>Worked example</h2><pre><code>console.log(NaN === NaN, Object.is(NaN, NaN));
+console.log(new Set([NaN, NaN, -0, 0]).size);</code></pre></section>
+<section class="course-exercise"><h2>Try it</h2><p>Predict the size of new Set([NaN, NaN, -0, 0]) and whether Object.is(-0, 0) returns true.</p>
+<details><summary>Show worked solution</summary><p>The set size is 2 because it groups both NaNs and both zeros. Object.is returns false for signed zeros. If signs matter, encode the distinction explicitly before storage in a Set.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/">The Modern JavaScript Tutorial</a></li><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li><li><a href="https://nodejs.org/learn">Node.js Learn</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="closures-capture-bindings.html">Closures capture bindings →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

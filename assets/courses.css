@@ -1,0 +1,34 @@
+.course { max-width: 900px; }
+.course h1 { margin: 18px 0 12px; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; }
+.course nav { font-size: .9rem; }
+.course-intro { max-width: 76ch; font-size: 1.085rem; line-height: 1.75; }
+.course-eyebrow { color: var(--acc); margin: 22px 0 -10px; }
+.course-jump { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+.course-jump a { padding: 8px 12px; border: 1px solid var(--line2); background: var(--panel); }
+.course h2 { margin-top: 28px; scroll-margin-top: calc(var(--top) + 16px); }
+.course-level, .course-chapter, .course-exercise, .course-model {
+  background: var(--panel); border: 1px solid var(--line2); padding: 14px 18px; margin: 12px 0;
+}
+.course-level summary, .course-exercise summary { color: var(--acc); cursor: pointer; font-weight: 650; }
+.course-chapter h3, .course-exercise h2 { margin-top: 0; }
+.course li { padding: 4px 0; }
+.course-model figcaption { text-align: left; margin: 0; color: var(--ink); font-weight: 650; }
+.course-model ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); list-style: none; padding: 0; gap: 12px; counter-reset: model-step; }
+.course-model li {
+  counter-increment: model-step; padding: 10px; border-top: 2px solid var(--acc);
+  background: var(--panel2); min-width: 0; overflow-wrap: anywhere;
+}
+.course-model li {
+  --step-color: var(--violet);
+  border-color: var(--step-color);
+  background: color-mix(in srgb, var(--step-color) 12%, var(--panel2));
+  border-radius: 8px;
+}
+.course-model li:nth-child(4n+2) { --step-color: var(--teal); }
+.course-model li:nth-child(4n+3) { --step-color: var(--amber); }
+.course-model li:nth-child(4n+4) { --step-color: var(--rose); }
+.course-model li::before { content: counter(model-step, decimal-leading-zero); display: block; color: var(--step-color); font-size: .8rem; }
+.course pre { padding: 16px; overflow-x: auto; border: 1px solid var(--line2); background: var(--panel); }
+.course a:focus-visible, .course summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+.course-catalog { columns: 2; }
+@media (max-width: 650px) { .course-catalog { columns: 1; } }

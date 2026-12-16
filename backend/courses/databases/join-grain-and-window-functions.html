@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join grain and window functions · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="databases" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Databases &amp; Data Architecture</a></nav>
+<p class="course-eyebrow">SQL execution and data integrity</p><h1>Join grain and window functions</h1>
+<p class="course-intro">The grain of a query is what one row represents. A join from customers to both orders and addresses can multiply rows before aggregation. A window function operates over a related set without collapsing every row in the group, which makes it useful for ranking and running totals.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Choose output grain</li><li>Join or preaggregate</li><li>Partition window</li><li>Validate totals</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Produce the latest order and lifetime order total per customer whose orders have multiple items. How do you prevent inflated totals?</p>
+<details><summary>Show worked solution</summary><p>Aggregate items to one row per order before joining. Use a deterministic ordering such as placed time plus order ID to rank within each customer. Keep totals at the correct grain and test customers with zero and several orders.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.postgresql.org/docs/current/">PostgreSQL documentation</a></li><li><a href="https://redis.io/docs/latest/">Redis documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="isolation-and-write-skew.html">Isolation and write skew →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

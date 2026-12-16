@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapped types and literal-preserving checks · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">TypeScript type system and contracts</p><h1>Mapped types and literal-preserving checks</h1>
+<p class="course-intro">Mapped types transform a key space in a predictable way. The satisfies operator checks compatibility with a target type while retaining the inferred type of the expression. That helps validate configuration maps without unnecessarily widening values or discarding keys.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Define legal keys</li><li>Map to value contract</li><li>Check value conforms</li><li>Retain inferred structure</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Add a misspelled key and delete a required key from a route permission map typed with satisfies Record&lt;Route, Permission&gt;. Compare to an assertion.</p>
+<details><summary>Show worked solution</summary><p>satisfies reports shape errors and preserves useful information about the expression. An assertion can suppress useful errors and provides no runtime validation for external config.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/">The Modern JavaScript Tutorial</a></li><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li><li><a href="https://nodejs.org/learn">Node.js Learn</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="module-resolution-and-public-package-surfaces.html">← Module resolution and public package surfaces</a> <a href="../../javascript-typescript.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

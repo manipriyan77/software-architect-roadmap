@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kafka keys, offsets and rebalance · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="messaging-streaming" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Messaging &amp; Event Streaming (Kafka, RabbitMQ)</a></nav>
+<p class="course-eyebrow">Stream delivery and recovery</p><h1>Kafka keys, offsets and rebalance</h1>
+<p class="course-intro">Kafka orders records within a partition. A key ordinarily routes related records to the same partition under a stable routing setup. A consumer group shares partitions and resumes from committed offsets. A rebalance after processing but before committing can repeat the side effect.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Key selects partition</li><li>Consumer processes record</li><li>Commit offset</li><li>Reassign after failure</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>An inventory consumer performs a database write and stops before committing its offset. Design a safe restart.</p>
+<details><summary>Show worked solution</summary><p>Persist a stable event ID and the outcome atomically in the destination, or use an equivalent idempotent operation. Commit the offset after success and verify that replay leaves the final inventory correct.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kafka.apache.org/documentation/">Apache Kafka documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="event-time-and-watermarks.html">Event time and watermarks →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

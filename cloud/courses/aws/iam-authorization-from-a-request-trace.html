@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAM authorization from a request trace · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="aws" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">AWS Cloud Architecture</a></nav>
+<p class="course-eyebrow">Secure and resilient workload design</p><h1>IAM authorization from a request trace</h1>
+<p class="course-intro">A denial can come from an explicit deny or from missing permission. Investigating requires the principal, action, resource and context as evaluated for the request. AWS authorization depends on which policies apply to that request and account boundary. Organization guardrails can constrain permissions the team normally grants.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Resolve principal</li><li>Collect policy context</li><li>Evaluate action and resource</li><li>Identify limiting control</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A job can read one S3 bucket but cannot decrypt a file encrypted under a different KMS key. Identify the decisions to trace.</p>
+<details><summary>Show worked solution</summary><p>Check the runtime role, exact bucket or object permission, and KMS permissions plus the key policy. Verify resource scope and applicable organization controls, then grant only the missing allowed operation.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework</a></li><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html">AWS IAM User Guide</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="vpc-routing-and-failure-domains.html">← VPC routing and failure domains</a> <a href="availability-objectives-and-failover-evidence.html">Availability objectives and failover evidence →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

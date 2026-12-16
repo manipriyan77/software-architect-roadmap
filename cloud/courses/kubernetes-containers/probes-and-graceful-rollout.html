@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probes and graceful rollout · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="kubernetes-containers" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Containers &amp; Kubernetes</a></nav>
+<p class="course-eyebrow">Scheduling, identity and traffic</p><h1>Probes and graceful rollout</h1>
+<p class="course-intro">Startup, readiness and liveness probes answer distinct questions. Readiness affects normal service endpoint eligibility, while liveness failure can trigger a restart. A dependency outage may warrant temporary unavailability without restarting every replica.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Start workload</li><li>Pass startup</li><li>Mark ready</li><li>Drain and terminate on rollout</li></ol></figure>
+<section><h2>Worked example</h2><p>Start a disposable local deployment with two replicas and a readiness endpoint that can be switched to unavailable without stopping the process. Send steady traffic through the Service. Make only one replica unready and observe EndpointSlices and restart counters.</p><p>Next roll out a replacement while requests are in flight. Verify new replicas are eligible before old ones leave, and measure request failures during shutdown. Use the evidence to decide whether timing, graceful drain behavior or capacity requires adjustment.</p></section>
+<section class="course-exercise"><h2>Try it</h2><p>A database outage causes restart loops in replicas because liveness checks the database. Redesign the checks and test the rollout behavior.</p>
+<details><summary>Show worked solution</summary><p>Let liveness detect local unrecoverable health problems and use readiness for the ability to serve according to your degraded-mode design. Test startup and termination under load and verify endpoints drain at the expected time.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Pod lifecycle and probes</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="controllers-and-desired-state.html">← Controllers and desired state</a> <a href="resources-autoscaling-and-scheduling.html">Resources, autoscaling and scheduling →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

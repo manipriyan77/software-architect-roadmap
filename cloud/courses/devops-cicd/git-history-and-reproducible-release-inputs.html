@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git history and reproducible release inputs · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="devops-cicd" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">DevOps, Git &amp; CI/CD</a></nav>
+<p class="course-eyebrow">Git, build and release</p><h1>Git history and reproducible release inputs</h1>
+<p class="course-intro">Git branches are references to commits. Rebasing replays commits against a new parent and rewrites their identities. Reverting records an inverse change without rewriting shared history. Release provenance should record the exact commit and dependency inputs even when a branch or tag can move.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Resolve commit</li><li>Build immutable artifact</li><li>Record provenance</li><li>Promote by digest</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A shared branch contains a broken commit. Decide whether to revert or rewrite it and specify what a release record needs.</p>
+<details><summary>Show worked solution</summary><p>Revert on the shared branch to preserve collaborators&#x27; history. Record the source commit, build inputs, artifact digest and verification result so the deployed release can be reconstructed.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://git-scm.com/book/en/v2">Pro Git book</a></li><li><a href="https://docs.github.com/en/actions">GitHub Actions documentation</a></li><li><a href="https://docs.docker.com/build/">Docker Build</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="docker-layers-build-context-and-reproducibility.html">Docker layers, build context and reproducibility →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

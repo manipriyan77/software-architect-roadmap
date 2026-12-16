@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freshness and private data · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="react-nextjs" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">React &amp; Next.js Engineering</a></nav>
+<p class="course-eyebrow">Next.js application architecture</p><h1>Freshness and private data</h1>
+<p class="course-intro">A cache key must cover the dimensions that change the response. Catalog data may be shared, while a cart belongs to a session. Route output, fetch results, and browser state can have different freshness rules. Verify the caching behavior in the documentation for the installed Next.js version and test the actual deployment path.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Identify audience</li><li>Choose cache scope</li><li>Mutate authoritative state</li><li>Refresh affected consumers</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Test a product update and two concurrent carts. Define expected freshness for the product and account views.</p>
+<details><summary>Show worked solution</summary><p>Public reads may use explicit freshness controls with targeted invalidation. Keep cart reads private, enforce ownership on the server, and verify two independent sessions can never see each other&#x27;s cart.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://react.dev/learn">React Learn</a></li><li><a href="https://nextjs.org/docs">Next.js documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="server-and-client-component-boundaries.html">← Server and client component boundaries</a> <a href="route-groups-layout-lifetime-and-url-state.html">Route groups, layout lifetime and URL state →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

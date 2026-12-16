@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubernetes Services, selectors and EndpointSlices · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="kubernetes-containers" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Containers &amp; Kubernetes</a></nav>
+<p class="course-eyebrow">Scheduling, identity and traffic</p><h1>Kubernetes Services, selectors and EndpointSlices</h1>
+<p class="course-intro">A Service gives clients a stable address for selected backends. EndpointSlices describe those endpoints and readiness information. A Service can exist and resolve in DNS while it has no eligible endpoints because a selector differs from Pod labels or readiness is failing.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Look up Service</li><li>Match Pod labels</li><li>Derive eligible endpoints</li><li>Route request</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>In a local cluster, change a Service selector so that it no longer matches. Check DNS, the Service and EndpointSlices to explain the symptom.</p>
+<details><summary>Show worked solution</summary><p>DNS still has the Service name. Compare selectors and labels, then inspect EndpointSlices and Pod readiness. Check target ports and network policy after verifying endpoints exist.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kubernetes.io/docs/concepts/">Kubernetes concepts</a></li><li><a href="https://helm.sh/docs/">Helm documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="resources-autoscaling-and-scheduling.html">← Resources, autoscaling and scheduling</a> <a href="pod-identity-and-rollout-permissions.html">Pod identity and rollout permissions →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

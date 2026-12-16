@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype lookup and receivers · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">JavaScript language mechanics</p><h1>Prototype lookup and receivers</h1>
+<p class="course-intro">Prototype lookup finds a property, while the receiver determines this when a method is called through an object. An inherited getter can read fields from the child because lookup and receiver are separate. Extracting a function into a variable removes the receiver implied by the property call.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Start at object</li><li>Find descriptor on prototype</li><li>Call with original receiver</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Predict child.label for an inherited getter returning this.id when the parent id is 1 and the child id is 2. Then explain what changes if a strict method is extracted.</p>
+<details><summary>Show worked solution</summary><p>The inherited getter reads the child&#x27;s id and returns 2. A standalone call to the extracted strict method has undefined as this. Pass a closure or explicitly bind the method when adapting it to a callback.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/">The Modern JavaScript Tutorial</a></li><li><a href="https://javascript.info/event-loop">Event loop and microtasks</a></li><li><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></li><li><a href="https://nodejs.org/learn">Node.js Learn</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="closures-capture-bindings.html">← Closures capture bindings</a> <a href="iterators-generators-and-cleanup.html">Iterators, generators and cleanup →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph invariants and shortest paths · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="data-structures-algorithms" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Data Structures &amp; Algorithms</a></nav>
+<p class="course-eyebrow">Beyond memorizing Big O</p><h1>Graph invariants and shortest paths</h1>
+<p class="course-intro">Breadth-first search explores an unweighted graph by distance layers. Dijkstra generalizes to nonnegative edge costs with a priority queue, where the next settled vertex must have minimum tentative distance. The choice depends on edge semantics, not the graph&#x27;s visual shape.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Initialize distance</li><li>Select next frontier node</li><li>Relax neighbors</li><li>Record path</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Draw a graph where the path with fewer edges costs more. Pick an algorithm and explain what changes if a discount is a negative edge.</p>
+<details><summary>Show worked solution</summary><p>BFS finds minimum hops. Dijkstra finds minimum total cost with nonnegative weights. With general negative edges, use an algorithm supporting them and reason about reachable negative cycles.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT Introduction to Algorithms</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="amortized-growth-and-latency.html">← Amortized growth and latency</a> <a href="../../data-structures-algorithms.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

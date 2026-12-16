@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event time and watermarks · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="messaging-streaming" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Messaging &amp; Event Streaming (Kafka, RabbitMQ)</a></nav>
+<p class="course-eyebrow">Stream delivery and recovery</p><h1>Event time and watermarks</h1>
+<p class="course-intro">Event time represents when something happened, while processing time represents when the system observed it. A watermark estimates progress in event time. A late record arriving after a window closes needs an explicit handling policy, often an update, a separate late stream, or a declared cutoff.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Timestamp event</li><li>Assign window</li><li>Advance watermark</li><li>Handle late data</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>An order event arrives nine minutes late after a five-minute dashboard window. Specify the behavior for a live dashboard and a monthly invoice.</p>
+<details><summary>Show worked solution</summary><p>Use provisional values and corrections for the dashboard where suitable. Reconcile invoices against authoritative records with an explicit closing rule and document which windows can be revised.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kafka.apache.org/documentation/">Apache Kafka documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="kafka-keys-offsets-and-rebalance.html">← Kafka keys, offsets and rebalance</a> <a href="kafka-transactions-and-external-effects.html">Kafka transactions and external effects →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

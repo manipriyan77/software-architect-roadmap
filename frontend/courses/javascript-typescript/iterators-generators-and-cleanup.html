@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iterators, generators and cleanup · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="javascript-typescript" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">JavaScript &amp; TypeScript Mastery</a></nav>
+<p class="course-eyebrow">JavaScript language mechanics</p><h1>Iterators, generators and cleanup</h1>
+<p class="course-intro">An iterable returns an iterator that advances through next. A generator can hold local state between yields. If a for-of loop stops early, iterator closing can call return, which lets a generator run its finally block. This matters when a producer owns a cursor, stream reader, or subscription.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Obtain iterator</li><li>Pull values lazily</li><li>Exit loop early</li><li>Run cleanup</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Write a generator yielding three integers inside try and logging cleanup in finally. Break after the first value and predict the output.</p>
+<details><summary>Show worked solution</summary><p>You see the first value and then cleanup. Preserve the closing path in custom adapters and use resource-management APIs when cleanup is asynchronous.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://javascript.info/async-iterators-generators">Async iteration and generators</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="prototype-lookup-and-receivers.html">← Prototype lookup and receivers</a> <a href="es-module-live-bindings-and-cycles.html">ES module live bindings and cycles →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

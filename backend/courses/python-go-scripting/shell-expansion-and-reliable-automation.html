@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell expansion and reliable automation · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Go and shell</p><h1>Shell expansion and reliable automation</h1>
+<p class="course-intro">Quoting controls whether a value becomes one argument or is split and expanded into several. Arrays help construct command arguments without evaluating code. Pipeline behavior and exit statuses deserve explicit checks when a script coordinates production work.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Read a filename</li><li>Preserve one argument</li><li>Execute command</li><li>Check exit status</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Run a file-processing script on names with spaces and wildcard characters, using a harmless local fixture.</p>
+<details><summary>Show worked solution</summary><p>Pass filenames as quoted arguments, use arrays for command options, and test empty inputs and failing commands. Log failures and make repeat runs safe.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="go-interface-values-and-cancellation.html">← Go interface values and cancellation</a> <a href="go-channels-and-goroutine-ownership.html">Go channels and goroutine ownership →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

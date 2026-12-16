@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module refactors and stable instances · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="infrastructure-as-code" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Infrastructure as Code (Terraform, CDK, Ansible)</a></nav>
+<p class="course-eyebrow">Terraform state and change safety</p><h1>Module refactors and stable instances</h1>
+<p class="course-intro">A resource address is part of Terraform&#x27;s state mapping. Changing from index-based count to for_each keys or moving a resource into a module can change its address without changing the remote object. Address-move declarations let reviewers distinguish an intentional refactor from a replacement.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Old address</li><li>Declare address move</li><li>Plan against same object</li><li>Verify no replacement</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Move a module resource keyed by environment into a nested module. What should the plan show if the address migration is correct?</p>
+<details><summary>Show worked solution</summary><p>Confirm it shows the intended move and no unintended replacement, then review any real attribute changes separately. Test each existing environment key and retain a plan audit trail.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developer.hashicorp.com/terraform/language/modules/develop/refactoring">Refactor Terraform modules</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="configuration-provider-and-state.html">← Configuration, provider and state</a> <a href="state-locking-and-blast-radius.html">State locking and blast radius →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

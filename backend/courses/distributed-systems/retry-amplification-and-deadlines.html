@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retry amplification and deadlines · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="distributed-systems" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Distributed Systems &amp; Microservices</a></nav>
+<p class="course-eyebrow">Consistency and failure</p><h1>Retry amplification and deadlines</h1>
+<p class="course-intro">If nested layers independently retry, the number of backend attempts can multiply. A deadline gives downstream calls a consistent time budget. When errors indicate overload, retries should be bounded and weighed against the risk of amplifying the load.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Request deadline</li><li>Dependency timeout</li><li>Retry budget check</li><li>Return or retry</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Three service layers each allow one original attempt plus two retries. Calculate the possible deepest calls when all retries are used.</p>
+<details><summary>Show worked solution</summary><p>The upper bound is 3 × 3 × 3 = 27 attempts for one request. Usually choose the retrying owner, propagate a deadline and measure failed retries and saturation.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://pdos.csail.mit.edu/6.824/">MIT Distributed Systems</a></li><li><a href="https://sre.google/books/">Google SRE books</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="linearizability-and-session-expectations.html">← Linearizability and session expectations</a> <a href="../../distributed-systems.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

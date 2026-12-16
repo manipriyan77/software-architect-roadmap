@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDD bounded contexts and integration contracts · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="software-architecture" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Software Architecture &amp; System Design</a></nav>
+<p class="course-eyebrow">Evolution and decisions</p><h1>DDD bounded contexts and integration contracts</h1>
+<p class="course-intro">A bounded context defines where a domain model and language are consistent. An Order can mean a cart intent to one team and a legal purchase to another. Use translation between contexts when models diverge, and align ownership and durability rules with actual business operations.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Learn domain language</li><li>Draw context boundaries</li><li>Translate at integration</li><li>Verify ownership</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Draw the checkout, payment and shipping views of the same order. Decide which system can declare it settled and how others learn that fact.</p>
+<details><summary>Show worked solution</summary><p>Give payment authority for settlement. Publish a stable outcome referencing the order, translate it into each consuming model, and test delayed, repeated and out-of-order events against business invariants.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://c4model.com/">C4 model</a></li><li><a href="https://learn.microsoft.com/en-us/azure/architecture/">Azure Architecture Center</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="expand-and-contract-migrations.html">← Expand and contract migrations</a> <a href="../../software-architecture.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

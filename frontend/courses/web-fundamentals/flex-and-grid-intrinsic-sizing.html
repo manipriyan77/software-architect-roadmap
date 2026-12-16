@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flex and grid intrinsic sizing · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="web-fundamentals" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Web Fundamentals: HTML, CSS &amp; Responsive Design</a></nav>
+<p class="course-eyebrow">CSS layout and accessibility</p><h1>Flex and grid intrinsic sizing</h1>
+<p class="course-intro">A flex or grid item can refuse to shrink because its automatic minimum size depends on its content. Fractional tracks share leftover space after track constraints are satisfied. A long unbroken identifier can expose the problem even when short test data fits.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Available width</li><li>Intrinsic minimum</li><li>Track or item sizing</li><li>Overflow decision</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Build a two-column grid with a long unbroken ID in the first column. Compare 1fr 1fr with minmax(0, 1fr) on both tracks.</p>
+<details><summary>Show worked solution</summary><p>The zero minimum lets tracks fit the container. Apply overflow-wrap or a deliberate scrolling/truncation treatment to handle the text itself. Test zoom and keyboard access to any hidden content.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developer.mozilla.org/en-US/docs/Web">MDN web platform guides</a></li><li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG standards and supporting documents</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="native-forms-and-successful-controls.html">← Native forms and successful controls</a> <a href="accessible-names-and-focus-recovery.html">Accessible names and focus recovery →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

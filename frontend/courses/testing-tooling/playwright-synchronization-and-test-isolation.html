@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playwright synchronization and test isolation · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="testing-tooling" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Frontend Testing &amp; Build Tooling</a></nav>
+<p class="course-eyebrow">Reliable feedback</p><h1>Playwright synchronization and test isolation</h1>
+<p class="course-intro">Browser automation should wait for observable readiness. Arbitrary sleeps make tests depend on machine speed. Playwright locators and web-first assertions can retry until conditions hold. Keep tests independent by supplying fresh context and isolated data.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Seed isolated data</li><li>Trigger action</li><li>Wait for observable condition</li><li>Verify result</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Replace a fixed sleep in a checkout test with a condition tied to the behavior the customer sees.</p>
+<details><summary>Show worked solution</summary><p>Wait for a confirmation visible to the user and check its order identifier against the test&#x27;s data. Collect a trace when the assertion fails instead of increasing every timeout.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://playwright.dev/docs/intro">Playwright documentation</a></li><li><a href="https://vite.dev/guide/">Vite guide</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="vite-dependency-graph-and-production-checks.html">Vite dependency graph and production checks →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JVM allocation and pause investigation · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="java-core" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Java Core, Concurrency &amp; JVM</a></nav>
+<p class="course-eyebrow">Concurrency and diagnostics</p><h1>JVM allocation and pause investigation</h1>
+<p class="course-intro">A latency spike can be caused by allocation, garbage collection, contention or external work. Compare correlated evidence before tuning. Allocation profiles identify which hot code creates objects, while GC events reveal pause timing and heap behavior. An allocation hotspot alone does not prove it caused a p99 spike.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Reproduce workload</li><li>Capture JFR evidence</li><li>Correlate with latency</li><li>Validate one change</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A batch endpoint is fast on a warm laptop and slow under load. Outline a reproducible measurement and choose two hypotheses.</p>
+<details><summary>Show worked solution</summary><p>Pin workload and JDK settings, warm up before measuring, and correlate latency with JFR allocation and pause data. Compare throughput and tail latency after one controlled change.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://dev.java/learn/">Java tutorials and JVM tools</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="virtual-threads-and-constrained-resources.html">← Virtual threads and constrained resources</a> <a href="../../java-core.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

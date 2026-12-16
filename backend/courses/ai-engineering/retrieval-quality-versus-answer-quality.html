@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retrieval quality versus answer quality · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="ai-engineering" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">AI Engineering &amp; AI-Enabled Architecture</a></nav>
+<p class="course-eyebrow">Evaluation and data boundaries</p><h1>Retrieval quality versus answer quality</h1>
+<p class="course-intro">A retrieval-augmented application can fail because needed evidence was never retrieved, or because the model misused evidence it had. Measure retrieval and answer behavior separately. Permission filtering should constrain the underlying retrieval so unauthorized context is excluded from the model input.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Resolve permissions</li><li>Retrieve evidence</li><li>Generate answer with citations</li><li>Score errors by stage</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Create ten test questions with known source passages, including two with insufficient or inaccessible evidence.</p>
+<details><summary>Show worked solution</summary><p>Record whether expected evidence appears in top results, then whether answers are grounded and cite accessible sources. Include a correct abstention outcome for missing or unauthorized evidence.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.cloud.google.com/architecture/framework">Google Cloud Architecture Framework</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="evaluation-of-changes-under-realistic-load.html">Evaluation of changes under realistic load →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

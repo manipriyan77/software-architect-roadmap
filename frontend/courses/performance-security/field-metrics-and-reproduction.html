@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field metrics and reproduction · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="performance-security" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Frontend Performance &amp; Security</a></nav>
+<p class="course-eyebrow">Diagnosing frontend regressions</p><h1>Field metrics and reproduction</h1>
+<p class="course-intro">Field telemetry shows real user latency, often across mixed devices and routes. Lab traces reveal mechanisms under controlled conditions. A worse interaction latency percentile could reflect more long tasks or a new population of slower devices, so compare within meaningful segments before deciding what to optimize.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Observe percentile</li><li>Segment cohorts</li><li>Reproduce in lab</li><li>Verify field result</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>An interaction metric regresses after a release while load time is stable. Form two hypotheses and decide which trace evidence would distinguish them.</p>
+<details><summary>Show worked solution</summary><p>Check input delay and main-thread scheduling separately from the application&#x27;s event-handler work. Use release and device cohorts, compare a sample trace with comparable load, and confirm the improvement with the same field metric.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://web.dev/learn/performance">Learn Performance</a></li><li><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="rendering-untrusted-content-safely.html">Rendering untrusted content safely →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

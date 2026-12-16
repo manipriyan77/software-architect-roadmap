@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent releases and design-system contracts · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="frontend-architecture" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Frontend Architecture, Micro-Frontends &amp; Design Systems</a></nav>
+<p class="course-eyebrow">Boundaries shared across teams</p><h1>Independent releases and design-system contracts</h1>
+<p class="course-intro">Independent deployment adds value when ownership, contracts and failure isolation are also independent. Shared design tokens express compatibility constraints across teams. Running multiple frontends can add runtime and coordination cost, so compare against a modular build before adopting federated releases.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Define domain owners</li><li>Agree shared contracts</li><li>Ship one vertical slice</li><li>Measure release independence</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Two teams need different release schedules for checkout and catalog. Define the smallest contract between the two and a rollback rule.</p>
+<details><summary>Show worked solution</summary><p>Pass IDs and stable navigation context rather than shared mutable state. Publish token and component changes compatibly, and allow either side to roll back while the other remains deployed.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://react.dev/learn">React Learn</a></li><li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG standards</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="state-ownership-by-lifetime.html">← State ownership by lifetime</a> <a href="../../frontend-architecture.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

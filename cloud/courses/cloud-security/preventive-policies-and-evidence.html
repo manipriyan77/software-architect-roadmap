@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preventive policies and evidence · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="cloud-security" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Cloud Security &amp; DevSecOps</a></nav>
+<p class="course-eyebrow">Guardrails and containment</p><h1>Preventive policies and evidence</h1>
+<p class="course-intro">A preventive policy blocks prohibited changes, while detective controls identify configurations or events that need remediation. Treat exceptions as temporary business decisions with an owner, rationale and expiry. Verify actual behavior and recovery paths.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Define invariant</li><li>Apply preventive control</li><li>Detect deviations</li><li>Reconcile exception or remediate</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Require storage of sensitive records to use approved encryption and simulate a legitimate exception request.</p>
+<details><summary>Show worked solution</summary><p>Express the rule in an enforceable policy, verify with known compliant and noncompliant fixtures in an isolated account or configuration test, and require an expiring exception with logged approval and a remediation owner.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html">AWS IAM User Guide</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="short-lived-workload-identities.html">← Short-lived workload identities</a> <a href="../../cloud-security.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

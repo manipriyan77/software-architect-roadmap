@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object identity and default arguments · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Python</p><h1>Object identity and default arguments</h1>
+<p class="course-intro">Python evaluates a default argument when the function is defined. If it is mutable, calling the function without that argument can reuse the same object. This is useful only when shared lifetime is desired and clearly documented.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Define function</li><li>Allocate default object</li><li>First call mutates</li><li>Second call sees mutation</li></ol></figure>
+<section><h2>Worked example</h2><pre><code>def add(x, items=[]):
+    items.append(x)
+    return list(items)
+
+print(add(1), add(2))</code></pre></section>
+<section class="course-exercise"><h2>Try it</h2><p>Call the function below twice with different values and inspect both results.</p>
+<details><summary>Show worked solution</summary><p>The second call sees the values already stored in the default list. Use None as a sentinel and allocate inside the function, or make shared state explicit.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="iterators-generators-and-context-management.html">Iterators, generators and context management →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

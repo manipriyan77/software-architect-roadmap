@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helm renders YAML before workloads run · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="kubernetes-containers" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Containers &amp; Kubernetes</a></nav>
+<p class="course-eyebrow">Packaging and operating clusters</p><h1>Helm renders YAML before workloads run</h1>
+<p class="course-intro">Helm templates combine chart defaults and supplied values into Kubernetes manifests. The server later validates these objects and controllers reconcile them. A chart that renders successfully can still request a deployment the cluster cannot schedule or that violates policy.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Merge values</li><li>Render YAML</li><li>Validate against API and policy</li><li>Observe rollout</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>An override changes an image but the rendered digest does not change. Trace which step controls the final value.</p>
+<details><summary>Show worked solution</summary><p>Inspect the effective values and render output with the same chart and override order as deployment. Test explicit image identity and use server-side validation where the target environment allows it.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kubernetes.io/docs/concepts/">Kubernetes concepts</a></li><li><a href="https://helm.sh/docs/">Helm documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="pod-identity-and-rollout-permissions.html">← Pod identity and rollout permissions</a> <a href="../../kubernetes-containers.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

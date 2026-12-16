@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short-lived workload identities · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="cloud-security" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Cloud Security &amp; DevSecOps</a></nav>
+<p class="course-eyebrow">Guardrails and containment</p><h1>Short-lived workload identities</h1>
+<p class="course-intro">Short-lived credentials limit the useful lifetime of a credential and simplify rotation. The trust policy determines which workload may assume the role and permission policies limit its actions. Both parts need review, especially when the same identity provider serves multiple repositories or environments.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Workload presents identity</li><li>Trust policy verifies claims</li><li>Session expires</li><li>Permissions scope requests</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A deployment job needs read access in staging and write access in production. Design two distinct identities.</p>
+<details><summary>Show worked solution</summary><p>Scope trust by repository and protected deployment context, issue separate short-lived sessions and grant only required actions and resources. Test that a different repository or branch cannot obtain production access.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html">AWS IAM User Guide</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="preventive-policies-and-evidence.html">Preventive policies and evidence →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

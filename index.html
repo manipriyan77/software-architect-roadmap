@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Principal Architect Roadmaps</title>
+    <meta
+      name="description"
+      content="Frontend, backend and cloud roadmaps for becoming a principal architect"
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("rm4:theme") || "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body data-root="" data-area="" data-slug="" data-guide="" data-item="">
+    <main>
+      <div class="wide" id="dashboard">
+        <section class="hero" style="grid-template-columns: 1fr">
+          <span class="dwg">PRINCIPAL ARCHITECT / MASTER DRAWING / REV A</span>
+          <div>
+            <h1>Principal Architect Roadmaps</h1>
+            <p>
+              Frontend + Backend + Database + Cloud + DevOps + Security +
+              Distributed Systems + Architecture + Leadership. Every checklist
+              item has its own explained page with diagrams you can step
+              through.
+            </p>
+            <a class="gbtn" href="courses/index.html">Browse courses &rarr;</a>
+          </div>
+        </section>
+        <div class="dash" style="margin-top: 16px">
+          <div
+            class="card"
+            style="
+              display: grid;
+              grid-template-columns: auto 1fr;
+              gap: 20px;
+              align-items: center;
+            "
+          >
+            <div class="ring" id="d-ring"></div>
+            <div id="d-stat" class="stat" style="margin: 0"></div>
+          </div>
+          <div class="card cont" id="d-cont"></div>
+        </div>
+        <h2 class="sec">Skill map</h2>
+        <p class="tag" style="margin: -4px 0 10px">
+          Each node is a roadmap, placed by suggested learning stage. Arrows
+          show prerequisites; the ring shows your progress. Hover for details,
+          click to open.
+        </p>
+        <div class="card panel" id="skillmap"></div>
+        <h2 class="sec">Progress charts</h2>
+        <div class="two">
+          <div class="card">
+            <h3>Skill radar</h3>
+            <div id="radar"></div>
+          </div>
+          <div class="card">
+            <h3>Coverage by area</h3>
+            <div id="areabars"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 14px">
+          <h3>Completion heatmap</h3>
+          <p class="tag" style="margin: 2px 0 10px">
+            One square per checklist item. Filled squares are items you marked
+            done. Click a square to open that item.
+          </p>
+          <div id="heat"></div>
+        </div>
+        <div class="areahead">
+          <h2>
+            <a href="frontend/index.html" style="color: inherit">Frontend</a>
+          </h2>
+          <small
+            >6 roadmaps &middot; From web fundamentals to micro-frontend
+            architecture.</small
+          >
+          <div class="bar" data-aprog="frontend"><i></i></div>
+        </div>
+        <div class="cards">
+          <a
+            class="tc"
+            style="--c: #5cd6ff"
+            href="frontend/web-fundamentals.html"
+            data-prog="frontend/web-fundamentals"
+            ><div class="no">FRONTEND &middot; 01</div>
+            <h3>Web Fundamentals: HTML, CSS &amp; Responsive Design</h3>
+            <p>
+              Semantic HTML5, modern CSS, Tailwind, responsive and accessible
+              UI.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">8-10 weeks</span><span class="pg">0 / 71</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #5cd6ff"
+            href="frontend/javascript-typescript.html"
+            data-prog="frontend/javascript-typescript"
+            ><div class="no">FRONTEND &middot; 02</div>
+            <h3>JavaScript &amp; TypeScript Mastery</h3>
+            <p>
+              Language internals, async model, modules and advanced type-level
+              TypeScript.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">14-18 weeks</span><span class="pg">0 / 74</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #5cd6ff"
+            href="frontend/react-nextjs.html"
+            data-prog="frontend/react-nextjs"
+            ><div class="no">FRONTEND &middot; 03</div>
+            <h3>React &amp; Next.js Engineering</h3>
+            <p>
+              Rendering models, hooks, App Router, server components, and data
+              flow.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">16-20 weeks</span><span class="pg">0 / 69</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #5cd6ff"
+            href="frontend/testing-tooling.html"
+            data-prog="frontend/testing-tooling"
+            ><div class="no">FRONTEND &middot; 04</div>
+            <h3>Frontend Testing &amp; Build Tooling</h3>
+            <p>
+              Unit, component, E2E, visual and contract testing, plus bundlers
+              and CI quality gates.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">8-10 weeks</span><span class="pg">0 / 39</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #5cd6ff"
+            href="frontend/performance-security.html"
+            data-prog="frontend/performance-security"
+            ><div class="no">FRONTEND &middot; 05</div>
+            <h3>Frontend Performance &amp; Security</h3>
+            <p>
+              Core Web Vitals, bundle and network optimisation, XSS/CSRF, CSP
+              and supply chain.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">10-12 weeks</span><span class="pg">0 / 58</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #5cd6ff"
+            href="frontend/frontend-architecture.html"
+            data-prog="frontend/frontend-architecture"
+            ><div class="no">FRONTEND &middot; 06</div>
+            <h3>Frontend Architecture, Micro-Frontends &amp; Design Systems</h3>
+            <p>
+              Monorepos, module boundaries, micro-frontends, design systems and
+              governance.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">12-16 weeks</span><span class="pg">0 / 58</span>
+            </div></a
+          >
+        </div>
+        <div class="areahead">
+          <h2>
+            <a href="backend/index.html" style="color: inherit">Backend</a>
+          </h2>
+          <small
+            >11 roadmaps &middot; Languages, APIs, data, messaging and
+            architecture.</small
+          >
+          <div class="bar" data-aprog="backend"><i></i></div>
+        </div>
+        <div class="cards">
+          <a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/java-core.html"
+            data-prog="backend/java-core"
+            ><div class="no">BACKEND &middot; 01</div>
+            <h3>Java Core, Concurrency &amp; JVM</h3>
+            <p>
+              OOP, collections, streams, concurrency, memory model, JVM and GC.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">14-18 weeks</span><span class="pg">0 / 66</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/data-structures-algorithms.html"
+            data-prog="backend/data-structures-algorithms"
+            ><div class="no">BACKEND &middot; 02</div>
+            <h3>Data Structures &amp; Algorithms</h3>
+            <p>
+              From arrays to graphs, DP and complexity analysis, with applied
+              system relevance.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">16-20 weeks</span><span class="pg">0 / 27</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/spring-ecosystem.html"
+            data-prog="backend/spring-ecosystem"
+            ><div class="no">BACKEND &middot; 03</div>
+            <h3>Spring Boot &amp; Spring Ecosystem</h3>
+            <p>
+              Spring Core, Boot, MVC, Data JPA/Hibernate, Security, Cloud,
+              testing.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">16-20 weeks</span><span class="pg">0 / 63</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/api-design.html"
+            data-prog="backend/api-design"
+            ><div class="no">BACKEND &middot; 04</div>
+            <h3>API Design: REST, GraphQL, gRPC &amp; Gateways</h3>
+            <p>
+              Contracts, versioning, real-time protocols and API gateway
+              patterns.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">8-10 weeks</span><span class="pg">0 / 49</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/databases.html"
+            data-prog="backend/databases"
+            ><div class="no">BACKEND &middot; 05</div>
+            <h3>Databases &amp; Data Architecture</h3>
+            <p>
+              SQL, PostgreSQL internals, NoSQL, Redis, search, warehouses,
+              sharding.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">18-24 weeks</span><span class="pg">0 / 62</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/messaging-streaming.html"
+            data-prog="backend/messaging-streaming"
+            ><div class="no">BACKEND &middot; 06</div>
+            <h3>Messaging &amp; Event Streaming (Kafka, RabbitMQ)</h3>
+            <p>
+              Queues vs logs, delivery guarantees, event design, stream
+              processing.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">8-10 weeks</span><span class="pg">0 / 46</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/python-go-scripting.html"
+            data-prog="backend/python-go-scripting"
+            ><div class="no">BACKEND &middot; 07</div>
+            <h3>Python, Go &amp; Shell for Automation</h3>
+            <p>Automation, tooling and cloud-native systems programming.</p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">14-18 weeks</span><span class="pg">0 / 57</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/distributed-systems.html"
+            data-prog="backend/distributed-systems"
+            ><div class="no">BACKEND &middot; 08</div>
+            <h3>Distributed Systems &amp; Microservices</h3>
+            <p>
+              Consistency, consensus, resilience, microservice design and
+              testing.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">16-20 weeks</span><span class="pg">0 / 58</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/software-architecture.html"
+            data-prog="backend/software-architecture"
+            ><div class="no">BACKEND &middot; 09</div>
+            <h3>Software Architecture &amp; System Design</h3>
+            <p>
+              Principles, patterns, DDD, CQRS, event sourcing, C4, ADRs,
+              trade-off analysis.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">20+ weeks (continuous)</span
+              ><span class="pg">0 / 56</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/backend-security.html"
+            data-prog="backend/backend-security"
+            ><div class="no">BACKEND &middot; 10</div>
+            <h3>Backend Security &amp; Identity</h3>
+            <p>
+              OAuth2/OIDC, authN/authZ models, OWASP, secrets, secure design.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">10-12 weeks</span><span class="pg">0 / 46</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #7dffb2"
+            href="backend/ai-engineering.html"
+            data-prog="backend/ai-engineering"
+            ><div class="no">BACKEND &middot; 11</div>
+            <h3>AI Engineering &amp; AI-Enabled Architecture</h3>
+            <p>
+              LLM APIs, RAG, vector search, agents, MCP, cloud AI services,
+              governance.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">14-18 weeks</span><span class="pg">0 / 46</span>
+            </div></a
+          >
+        </div>
+        <div class="areahead">
+          <h2><a href="cloud/index.html" style="color: inherit">Cloud</a></h2>
+          <small
+            >11 roadmaps &middot; Networking, AWS/Azure/GCP, DevOps, Kubernetes,
+            SRE, security.</small
+          >
+          <div class="bar" data-aprog="cloud"><i></i></div>
+        </div>
+        <div class="cards">
+          <a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/linux-networking.html"
+            data-prog="cloud/linux-networking"
+            ><div class="no">CLOUD &middot; 01</div>
+            <h3>Linux &amp; Networking Foundations</h3>
+            <p>
+              OS internals, TCP/IP, DNS, TLS, load balancing, troubleshooting.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">12-14 weeks</span><span class="pg">0 / 51</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/aws.html"
+            data-prog="cloud/aws"
+            ><div class="no">CLOUD &middot; 02</div>
+            <h3>AWS Cloud Architecture</h3>
+            <p>
+              Core services, VPC design, serverless, multi-account,
+              Well-Architected.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">26-32 weeks</span><span class="pg">0 / 62</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/serverless-event-driven.html"
+            data-prog="cloud/serverless-event-driven"
+            ><div class="no">CLOUD &middot; 03</div>
+            <h3>Serverless &amp; Event-Driven Cloud Architecture</h3>
+            <p>
+              Lambda, Cloud Run, Functions, Step Functions, EventBridge and
+              serverless design patterns.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">10-12 weeks</span><span class="pg">0 / 33</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/azure-gcp.html"
+            data-prog="cloud/azure-gcp"
+            ><div class="no">CLOUD &middot; 04</div>
+            <h3>Azure &amp; Google Cloud</h3>
+            <p>Map AWS knowledge to Azure and GCP; multi-cloud trade-offs.</p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">24-30 weeks</span><span class="pg">0 / 49</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/devops-cicd.html"
+            data-prog="cloud/devops-cicd"
+            ><div class="no">CLOUD &middot; 05</div>
+            <h3>DevOps, Git &amp; CI/CD</h3>
+            <p>
+              Git workflows, pipelines, containers, release strategies, DORA
+              metrics.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">12-14 weeks</span><span class="pg">0 / 42</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/infrastructure-as-code.html"
+            data-prog="cloud/infrastructure-as-code"
+            ><div class="no">CLOUD &middot; 06</div>
+            <h3>Infrastructure as Code (Terraform, CDK, Ansible)</h3>
+            <p>
+              Terraform, modules, state, CloudFormation, CDK, Bicep, Ansible,
+              Packer.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">12-14 weeks</span><span class="pg">0 / 43</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/kubernetes-containers.html"
+            data-prog="cloud/kubernetes-containers"
+            ><div class="no">CLOUD &middot; 07</div>
+            <h3>Containers &amp; Kubernetes</h3>
+            <p>
+              Kubernetes architecture, workloads, networking, storage, security,
+              EKS/AKS/GKE.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">22-28 weeks</span><span class="pg">0 / 56</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/platform-engineering.html"
+            data-prog="cloud/platform-engineering"
+            ><div class="no">CLOUD &middot; 08</div>
+            <h3>Platform Engineering &amp; GitOps</h3>
+            <p>
+              Internal developer platforms, golden paths, Backstage, Argo CD,
+              Crossplane.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">14-18 weeks</span><span class="pg">0 / 49</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/observability-sre.html"
+            data-prog="cloud/observability-sre"
+            ><div class="no">CLOUD &middot; 09</div>
+            <h3>Observability &amp; Site Reliability Engineering</h3>
+            <p>
+              Metrics, logs, traces, SLOs, incident response, performance,
+              resilience.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">14-18 weeks</span><span class="pg">0 / 47</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/cloud-security.html"
+            data-prog="cloud/cloud-security"
+            ><div class="no">CLOUD &middot; 10</div>
+            <h3>Cloud Security &amp; DevSecOps</h3>
+            <p>
+              IAM architecture, encryption, network security, container
+              security, compliance, zero trust.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">12-16 weeks</span><span class="pg">0 / 46</span>
+            </div></a
+          ><a
+            class="tc"
+            style="--c: #ffd166"
+            href="cloud/cloud-architecture-finops.html"
+            data-prog="cloud/cloud-architecture-finops"
+            ><div class="no">CLOUD &middot; 11</div>
+            <h3>Enterprise Cloud Architecture, DR &amp; FinOps</h3>
+            <p>
+              Landing zones, migration, multi-region, DR, cost governance,
+              certifications, capstone.
+            </p>
+            <div class="bar"><i></i></div>
+            <div class="meta">
+              <span class="wk">16-20 weeks</span><span class="pg">0 / 50</span>
+            </div></a
+          >
+        </div>
+        <p class="note">
+          Principal level also needs technical leadership: architecture
+          ownership, mentoring, business and cost judgement, and guiding
+          multiple teams. Source: topic list from the ChatGPT shared
+          conversation you pasted; roadmap detail expanded by Claude from
+          general knowledge, not independently verified. Press <b>/</b> to
+          search every item.
+        </p>
+      </div>
+    </main>
+    <script src="assets/manifest.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

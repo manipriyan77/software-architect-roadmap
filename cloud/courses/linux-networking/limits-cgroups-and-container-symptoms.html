@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limits, cgroups and container symptoms · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="linux-networking" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Linux &amp; Networking Foundations</a></nav>
+<p class="course-eyebrow">Linux runtime</p><h1>Limits, cgroups and container symptoms</h1>
+<p class="course-intro">CPU scheduling, process limits and cgroup resource controls affect latency in different ways. CPU throttling can hurt latency despite low average usage at the node, while memory pressure can trigger reclamation or termination. Compare container metrics with host metrics before deciding which level is constrained.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Observe request latency</li><li>Inspect process and cgroup signals</li><li>Identify constraint</li><li>Repeat under controlled load</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>A service slows at fixed CPU utilization in its container while the host looks idle. Compare two measurements that could confirm quota pressure.</p>
+<details><summary>Show worked solution</summary><p>Look at CPU throttling over the same interval and the container&#x27;s requested workload and quota. Compare against a controlled resource change and retain memory, queue and dependency measurements to test competing explanations.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://www.kernel.org/doc/html/latest/">Linux kernel documentation</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web">MDN web and HTTP references</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="file-descriptors-lifetimes-and-backpressure.html">← File descriptors, lifetimes and backpressure</a> <a href="layer-by-layer-request-diagnosis.html">Layer-by-layer request diagnosis →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

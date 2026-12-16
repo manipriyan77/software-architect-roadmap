@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compatibility in REST, GraphQL and Protobuf · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="api-design" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">API Design: REST, GraphQL, gRPC &amp; Gateways</a></nav>
+<p class="course-eyebrow">Cross-service contracts</p><h1>Compatibility in REST, GraphQL and Protobuf</h1>
+<p class="course-intro">Compatibility depends on how deployed consumers interpret changes. Making a field optional can still break a client that assumes it always appears, and reusing removed Protobuf field numbers risks misinterpretation. GraphQL schema changes also have behavioral effects through resolver and nullability contracts.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Old and new consumers</li><li>Contract diff</li><li>Mixed-version deployment</li><li>Compatibility evidence</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Remove a field in each protocol with at least one externally deployed client. Plan the evolution.</p>
+<details><summary>Show worked solution</summary><p>Measure usage and publish a deprecation window. Test old and new clients against deployment combinations. Preserve Protobuf field numbers by reserving removed numbers and names where appropriate. Retire behavior after usage and commitments allow it.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI specification</a></li><li><a href="https://graphql.org/learn/">GraphQL learning guide</a></li><li><a href="https://grpc.io/docs/">gRPC documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="idempotent-writes-and-replay-semantics.html">← Idempotent writes and replay semantics</a> <a href="../../api-design.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

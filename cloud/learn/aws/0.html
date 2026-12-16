@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Account setup, MFA, root hygiene, billing alarms, budgets, Free Tier
+      awareness
+    </title>
+    <meta
+      name="description"
+      content="Before you build anything, the account itself must be safe and affordable. The root user, MFA, billing alarms and budgets are the guardrails that stop the two most common beginner disasters: a hijacked account and a surprise bill."
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("rm4:theme") || "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../../../assets/style.css" />
+  </head>
+  <body
+    data-root="../../../"
+    data-area="cloud"
+    data-slug="aws"
+    data-guide=""
+    data-item="0"
+  >
+    <main>
+      <div class="wrap">
+        <div class="crumb">
+          <a href="../../../index.html">Dashboard</a> /
+          <a href="../../../cloud/index.html">Cloud</a> /
+          <a href="../../aws.html#i0">AWS Cloud Architecture</a> / Account &amp;
+          core
+        </div>
+        <section class="hero" style="grid-template-columns: 1fr">
+          <span class="dwg">CLOUD / AWS / ITEM 01</span>
+          <div>
+            <h1>
+              Account setup, MFA, root hygiene, billing alarms, budgets, Free
+              Tier awareness
+            </h1>
+            <p>Beginner &middot; Account &amp; core</p>
+            <div class="pills">
+              <span class="pill a">4 concepts explained</span
+              ><span class="pill">5 reference links</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <button class="gbtn" id="mark">Mark as understood</button
+              ><a class="gbtn alt" href="../../aws.html#i0"
+                >&larr; Back to checklist</a
+              >
+            </div>
+          </div>
+        </section>
+        <div class="why">
+          <strong>The big picture.</strong> Before you build anything, the
+          account itself must be safe and affordable. The root user, MFA,
+          billing alarms and budgets are the guardrails that stop the two most
+          common beginner disasters: a hijacked account and a surprise bill.
+        </div>
+        <figure class="fg">
+          <div class="dctl">
+            <button data-a="play">&#9654; Play</button
+            ><button data-a="step">Step &rsaquo;</button
+            ><button data-a="reset">&#8634; Reset</button
+            ><span class="dstat"
+              >Hover a box for details. Click a box to highlight its term in the
+              text.</span
+            >
+          </div>
+          <svg
+            class="dg"
+            viewBox="0 0 720 108"
+            role="img"
+            data-steps="5"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="ar"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" class="dg-head" />
+              </marker>
+            </defs>
+            <g
+              class="u"
+              data-s="1"
+              data-tip="Step 1 of 5 - Create account - root email + password"
+            >
+              <rect
+                x="12.0"
+                y="12"
+                width="108.8"
+                height="84"
+                rx="3"
+                class="dg-box"
+              />
+              <text
+                x="66.4"
+                y="43.0"
+                text-anchor="middle"
+                class="dg-t"
+                font-weight="700"
+              >
+                Create account
+              </text>
+              <text x="66.4" y="59.0" text-anchor="middle" class="dg-t">
+                root email +
+              </text>
+              <text x="66.4" y="75.0" text-anchor="middle" class="dg-t">
+                password
+              </text>
+            </g>
+            <g
+              class="u"
+              data-s="2"
+              data-tip="Step 2 of 5 - Enable MFA - on root"
+            >
+              <line
+                x1="122.8"
+                y1="54.0"
+                x2="155.8"
+                y2="54.0"
+                class="dg-line dg-flow"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="158.8"
+                y="12"
+                width="108.8"
+                height="84"
+                rx="3"
+                class="dg-box2"
+              />
+              <text
+                x="213.2"
+                y="51.0"
+                text-anchor="middle"
+                class="dg-t"
+                font-weight="700"
+              >
+                Enable MFA
+              </text>
+              <text x="213.2" y="67.0" text-anchor="middle" class="dg-t">
+                on root
+              </text>
+            </g>
+            <g
+              class="u"
+              data-s="3"
+              data-tip="Step 3 of 5 - Create admin identity - IAM Identity Center or IAM"
+            >
+              <line
+                x1="269.6"
+                y1="54.0"
+                x2="302.6"
+                y2="54.0"
+                class="dg-line dg-flow"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="305.6"
+                y="12"
+                width="108.8"
+                height="84"
+                rx="3"
+                class="dg-box"
+              />
+              <text
+                x="360.0"
+                y="35.0"
+                text-anchor="middle"
+                class="dg-t"
+                font-weight="700"
+              >
+                Create admin
+              </text>
+              <text x="360.0" y="51.0" text-anchor="middle" class="dg-t">
+                identity
+              </text>
+              <text x="360.0" y="67.0" text-anchor="middle" class="dg-t">
+                IAM Identity
+              </text>
+              <text x="360.0" y="83.0" text-anchor="middle" class="dg-t">
+                Center or IAM
+              </text>
+            </g>
+            <g
+              class="u"
+              data-s="4"
+              data-tip="Step 4 of 5 - Lock root away - no access keys"
+            >
+              <line
+                x1="416.4"
+                y1="54.0"
+                x2="449.4"
+                y2="54.0"
+                class="dg-line dg-flow"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="452.4"
+                y="12"
+                width="108.8"
+                height="84"
+                rx="3"
+                class="dg-box2"
+              />
+              <text
+                x="506.8"
+                y="51.0"
+                text-anchor="middle"
+                class="dg-t"
+                font-weight="700"
+              >
+                Lock root away
+              </text>
+              <text x="506.8" y="67.0" text-anchor="middle" class="dg-t">
+                no access keys
+              </text>
+            </g>
+            <g
+              class="u"
+              data-s="5"
+              data-tip="Step 5 of 5 - Set budgets - and billing alarms"
+            >
+              <line
+                x1="563.2"
+                y1="54.0"
+                x2="596.2"
+                y2="54.0"
+                class="dg-line dg-flow"
+                marker-end="url(#ar)"
+              />
+              <rect
+                x="599.2"
+                y="12"
+                width="108.8"
+                height="84"
+                rx="3"
+                class="dg-box"
+              />
+              <text
+                x="653.6"
+                y="43.0"
+                text-anchor="middle"
+                class="dg-t"
+                font-weight="700"
+              >
+                Set budgets
+              </text>
+              <text x="653.6" y="59.0" text-anchor="middle" class="dg-t">
+                and billing
+              </text>
+              <text x="653.6" y="75.0" text-anchor="middle" class="dg-t">
+                alarms
+              </text>
+            </g>
+          </svg>
+          <figcaption>
+            A safe first-hour sequence for any new AWS account.
+          </figcaption>
+        </figure>
+        <div class="tb">
+          <div class="tabs">
+            <a class="tab" href="#c0">1. Root user hygiene</a
+            ><a class="tab" href="#c1">2. MFA (multi-factor authentication)</a
+            ><a class="tab" href="#c2">3. Billing alarms and budgets</a
+            ><a class="tab" href="#c3">4. Free Tier awareness</a
+            ><a class="tab" href="#try">Try it</a
+            ><a class="tab" href="#refs">Learn more</a>
+          </div>
+        </div>
+        <section class="concept" id="c0">
+          <div class="chead">
+            <span class="num">1</span>
+            <h2>Root user hygiene</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>The root user is the identity created with the
+            account email. It has unrestricted access that cannot be limited by
+            IAM policies, so it should only be used for the few tasks that
+            require it.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>Root is the master key to the whole building.
+            You cut a few spare keys (admin users) for daily use and keep the
+            master key in a safe.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 148"
+              role="img"
+              data-steps="2"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Root user - Full, unrestricted access; Needed for: close account, change support plan, some billing settings; Protect with MFA, no access keys"
+              >
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="128"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="181.5" y="31.0" text-anchor="middle" class="dg-th">
+                  Root user
+                </text>
+                <rect x="20.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="60" text-anchor="start" class="dg-t">
+                  Full, unrestricted access
+                </text>
+                <rect x="20.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="84" text-anchor="start" class="dg-t">
+                  Needed for: close account, change support
+                </text>
+                <text x="34.0" y="100" text-anchor="start" class="dg-t">
+                  plan, some billing settings
+                </text>
+                <rect x="20.0" y="116" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="124" text-anchor="start" class="dg-t">
+                  Protect with MFA, no access keys
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Day-to-day admin - IAM Identity Center or IAM user/role; Permissions you can scope and audit; Use this for all normal work"
+              >
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="128"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="538.5" y="31.0" text-anchor="middle" class="dg-th">
+                  Day-to-day admin
+                </text>
+                <rect x="377.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="60" text-anchor="start" class="dg-t">
+                  IAM Identity Center or IAM user/role
+                </text>
+                <rect x="377.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="84" text-anchor="start" class="dg-t">
+                  Permissions you can scope and audit
+                </text>
+                <rect x="377.0" y="100" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="108" text-anchor="start" class="dg-t">
+                  Use this for all normal work
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              Create an admin identity first, enable MFA on root, delete any
+              root access keys, and store the root credentials securely.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Creating access keys for the root user. If they
+            leak, the attacker owns the entire account.
+          </div>
+        </section>
+        <section class="concept" id="c1">
+          <div class="chead">
+            <span class="num">2</span>
+            <h2>MFA (multi-factor authentication)</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>MFA requires a second proof of identity, such as a
+            code from an authenticator app, a passkey or a hardware security
+            key, in addition to the password.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>A password is like a house key that can be
+            copied. MFA adds a fingerprint reader: even a thief with your key
+            cannot get in.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 264"
+              role="img"
+              data-steps="6"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <line
+                x1="129.33333333333331"
+                y1="44"
+                x2="129.33333333333331"
+                y2="258"
+                class="dg-life"
+              />
+              <rect
+                x="20.0"
+                y="12"
+                width="218.7"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="129.3" y="33.0" text-anchor="middle" class="dg-th">
+                User
+              </text>
+              <line x1="360.0" y1="44" x2="360.0" y2="258" class="dg-life" />
+              <rect
+                x="250.7"
+                y="12"
+                width="218.7"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="360.0" y="33.0" text-anchor="middle" class="dg-th">
+                AWS sign-in
+              </text>
+              <line
+                x1="590.6666666666666"
+                y1="44"
+                x2="590.6666666666666"
+                y2="258"
+                class="dg-life"
+              />
+              <rect
+                x="481.3"
+                y="12"
+                width="218.7"
+                height="32"
+                rx="3"
+                class="dg-head-box"
+              />
+              <text x="590.7" y="33.0" text-anchor="middle" class="dg-th">
+                MFA device
+              </text>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Step 1 - User to AWS sign-in - Email + password"
+              >
+                <text x="244.7" y="68" text-anchor="middle" class="dg-s">
+                  Email + password
+                </text>
+                <line
+                  x1="129.33333333333331"
+                  y1="72"
+                  x2="357.0"
+                  y2="72"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Step 2 - AWS sign-in to User - Please provide MFA code"
+              >
+                <text x="244.7" y="98" text-anchor="middle" class="dg-s">
+                  Please provide MFA code
+                </text>
+                <line
+                  x1="360.0"
+                  y1="102"
+                  x2="132.33333333333331"
+                  y2="102"
+                  class="dg-line dg-flow"
+                  stroke-dasharray="5 4"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="3"
+                data-tip="Step 3 - User to MFA device - Open authenticator / tap key"
+              >
+                <text x="360.0" y="128" text-anchor="middle" class="dg-s">
+                  Open authenticator / tap key
+                </text>
+                <line
+                  x1="129.33333333333331"
+                  y1="132"
+                  x2="587.6666666666666"
+                  y2="132"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="4"
+                data-tip="Step 4 - MFA device to User - One-time code or signed challenge"
+              >
+                <text x="360.0" y="158" text-anchor="middle" class="dg-s">
+                  One-time code or signed challenge
+                </text>
+                <line
+                  x1="590.6666666666666"
+                  y1="162"
+                  x2="132.33333333333331"
+                  y2="162"
+                  class="dg-line dg-flow"
+                  stroke-dasharray="5 4"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="5"
+                data-tip="Step 5 - User to AWS sign-in - Submit code"
+              >
+                <text x="244.7" y="188" text-anchor="middle" class="dg-s">
+                  Submit code
+                </text>
+                <line
+                  x1="129.33333333333331"
+                  y1="192"
+                  x2="357.0"
+                  y2="192"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+              </g>
+              <g
+                class="u"
+                data-s="6"
+                data-tip="Step 6 - AWS sign-in to User - Signed in"
+              >
+                <text x="244.7" y="218" text-anchor="middle" class="dg-s">
+                  Signed in
+                </text>
+                <line
+                  x1="360.0"
+                  y1="222"
+                  x2="132.33333333333331"
+                  y2="222"
+                  class="dg-line dg-flow"
+                  stroke-dasharray="5 4"
+                  marker-end="url(#ar)"
+                />
+              </g>
+            </svg>
+            <figcaption>
+              Prefer phishing-resistant options (passkeys or FIDO2 security
+              keys) for root and admins.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Keeping the only MFA device on one phone with
+            no backup. Register a second device so losing a phone does not lock
+            you out.
+          </div>
+        </section>
+        <section class="concept" id="c2">
+          <div class="chead">
+            <span class="num">3</span>
+            <h2>Billing alarms and budgets</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>AWS Budgets tracks cost or usage against a
+            threshold you set and sends alerts, optionally actual or forecasted.
+            CloudWatch billing alarms watch the estimated charges metric.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>A budget is a spending limit on a prepaid card
+            that texts you when you reach 80%. You still decide what to do, but
+            you are never surprised.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 76"
+              role="img"
+              data-steps="4"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Step 1 of 4 - Spend accumulates - across services"
+              >
+                <rect
+                  x="12.0"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text
+                  x="84.8"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Spend accumulates
+                </text>
+                <text x="84.8" y="51.0" text-anchor="middle" class="dg-t">
+                  across services
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Step 2 of 4 - Budget compares - actual and forecast"
+              >
+                <line
+                  x1="159.5"
+                  y1="38.0"
+                  x2="192.5"
+                  y2="38.0"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="195.5"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text
+                  x="268.2"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Budget compares
+                </text>
+                <text x="268.2" y="51.0" text-anchor="middle" class="dg-t">
+                  actual and forecast
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="3"
+                data-tip="Step 3 of 4 - Threshold crossed - e.g. 80% of $50"
+              >
+                <line
+                  x1="343.0"
+                  y1="38.0"
+                  x2="376.0"
+                  y2="38.0"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="379.0"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box"
+                />
+                <text
+                  x="451.8"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Threshold crossed
+                </text>
+                <text x="451.8" y="51.0" text-anchor="middle" class="dg-t">
+                  e.g. 80% of $50
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="4"
+                data-tip="Step 4 of 4 - Alert - email or SNS topic"
+              >
+                <line
+                  x1="526.5"
+                  y1="38.0"
+                  x2="559.5"
+                  y2="38.0"
+                  class="dg-line dg-flow"
+                  marker-end="url(#ar)"
+                />
+                <rect
+                  x="562.5"
+                  y="12"
+                  width="145.5"
+                  height="52"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <text
+                  x="635.2"
+                  y="35.0"
+                  text-anchor="middle"
+                  class="dg-t"
+                  font-weight="700"
+                >
+                  Alert
+                </text>
+                <text x="635.2" y="51.0" text-anchor="middle" class="dg-t">
+                  email or SNS topic
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              Budgets alert; they do not stop spending by themselves unless you
+              attach budget actions or automation.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Assuming a budget caps your bill. It only
+            notifies you (or triggers actions you configured).
+          </div>
+        </section>
+        <section class="concept" id="c3">
+          <div class="chead">
+            <span class="num">4</span>
+            <h2>Free Tier awareness</h2>
+          </div>
+          <div class="defn">
+            <b>Definition</b>The AWS Free Tier gives limited free usage of some
+            services, in different forms such as always free, free trials and
+            time-limited offers for new accounts. The exact terms change, so
+            check the current offer.
+          </div>
+          <div class="plain">
+            <b>In plain words</b>Like free samples in a shop: generous for small
+            amounts, but taking a whole tray gets charged at full price.
+          </div>
+          <figure class="fg">
+            <div class="dctl">
+              <button data-a="play">&#9654; Play</button
+              ><button data-a="step">Step &rsaquo;</button
+              ><button data-a="reset">&#8634; Reset</button
+              ><span class="dstat"
+                >Hover a box for details. Click a box to highlight its term in
+                the text.</span
+              >
+            </div>
+            <svg
+              class="dg"
+              viewBox="0 0 720 132"
+              role="img"
+              data-steps="2"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <marker
+                  id="ar"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0L10 5L0 10z" class="dg-head" />
+                </marker>
+              </defs>
+              <g
+                class="u"
+                data-s="1"
+                data-tip="Within the limit - Small test instance or storage; Charges: none or minimal; Check usage in the Billing console"
+              >
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="112"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="10.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="181.5" y="31.0" text-anchor="middle" class="dg-th">
+                  Within the limit
+                </text>
+                <rect x="20.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="60" text-anchor="start" class="dg-t">
+                  Small test instance or storage
+                </text>
+                <rect x="20.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="84" text-anchor="start" class="dg-t">
+                  Charges: none or minimal
+                </text>
+                <rect x="20.0" y="100" width="6" height="6" class="dg-dot" />
+                <text x="34.0" y="108" text-anchor="start" class="dg-t">
+                  Check usage in the Billing console
+                </text>
+              </g>
+              <g
+                class="u"
+                data-s="2"
+                data-tip="Beyond the limit - Larger instances, extra regions; Forgotten resources keep billing; Normal pay-as-you-go prices"
+              >
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="112"
+                  rx="3"
+                  class="dg-box2"
+                />
+                <rect
+                  x="367.0"
+                  y="10"
+                  width="343.0"
+                  height="32"
+                  rx="3"
+                  class="dg-head-box"
+                />
+                <text x="538.5" y="31.0" text-anchor="middle" class="dg-th">
+                  Beyond the limit
+                </text>
+                <rect x="377.0" y="52" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="60" text-anchor="start" class="dg-t">
+                  Larger instances, extra regions
+                </text>
+                <rect x="377.0" y="76" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="84" text-anchor="start" class="dg-t">
+                  Forgotten resources keep billing
+                </text>
+                <rect x="377.0" y="100" width="6" height="6" class="dg-dot" />
+                <text x="391.0" y="108" text-anchor="start" class="dg-t">
+                  Normal pay-as-you-go prices
+                </text>
+              </g>
+            </svg>
+            <figcaption>
+              Always clean up after experiments: stopped instances still cost
+              for their EBS volumes, and NAT gateways and load balancers bill
+              hourly.
+            </figcaption>
+          </figure>
+          <div class="pit">
+            <b>Common mistake</b>Believing everything small is free. Elastic
+            IPs, NAT gateways and idle load balancers are common surprises.
+          </div>
+        </section>
+        <h2 class="sec" id="try">Try it yourself</h2>
+        <div class="card">
+          <p style="margin: 0">
+            In a new or sandbox account: enable MFA on the root user, create a
+            monthly cost budget of a small amount with an email alert at 80%
+            actual and 100% forecasted, and open the Billing console Free Tier
+            usage page to see what you have consumed.
+          </p>
+        </div>
+        <h2 class="sec" id="refs">Learn more: reference links</h2>
+        <div class="card">
+          <ul class="refs">
+            <li>
+              <a
+                href="https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >AWS: Root user best practices</a
+              ><span>AWS Documentation</span>
+            </li>
+            <li>
+              <a
+                href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >AWS: Multi-factor authentication in IAM</a
+              ><span>AWS Documentation</span>
+            </li>
+            <li>
+              <a
+                href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >AWS Budgets documentation</a
+              ><span>AWS Documentation</span>
+            </li>
+            <li>
+              <a
+                href="https://aws.amazon.com/free/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >AWS Free Tier</a
+              ><span>AWS</span>
+            </li>
+            <li>
+              <a
+                href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >AWS Billing and Cost Management</a
+              ><span>AWS Documentation</span>
+            </li>
+          </ul>
+          <p class="note" style="margin-top: 12px">
+            Links point to official or widely used documentation. They were
+            written from memory and not opened or checked by Claude, so a page
+            may have moved. If one is broken, search the site name plus the
+            topic.
+          </p>
+        </div>
+        <div class="nav">
+          <span></span
+          ><a class="r" href="1.html"
+            ><small>Next &rarr;</small>Global infrastructure: regions, AZs, edge
+            locations; shared responsibility model</a
+          >
+        </div>
+        <p class="note">
+          Explanations and diagrams were written by Claude from general
+          engineering knowledge, not copied from the links above. Use the links
+          to verify details and go deeper.
+        </p>
+      </div>
+    </main>
+    <script src="../../../assets/manifest.js"></script>
+    <script src="../../../assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluation of changes under realistic load · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="ai-engineering" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">AI Engineering &amp; AI-Enabled Architecture</a></nav>
+<p class="course-eyebrow">Evaluation and data boundaries</p><h1>Evaluation of changes under realistic load</h1>
+<p class="course-intro">A model or prompt change can improve average quality while worsening a valuable slice or exceeding a latency budget. A representative evaluation set tracks input type, expected outcome and rubric. Maintain a fixed holdout alongside newly discovered failures.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Freeze evaluation cases</li><li>Compare runs</li><li>Inspect segment regressions</li><li>Monitor rollout</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Compare two versions of an enterprise assistant for short questions, policy questions and ambiguous requests.</p>
+<details><summary>Show worked solution</summary><p>Require grounded accuracy, separate abstention scoring and latency by segment. Review borderline cases, record token cost, and define conditions for rolling back a gradual rollout.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://developers.openai.com/api/docs/guides/evals">Working with evaluations</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="retrieval-quality-versus-answer-quality.html">← Retrieval quality versus answer quality</a> <a href="../../ai-engineering.html">Roadmap checklist →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

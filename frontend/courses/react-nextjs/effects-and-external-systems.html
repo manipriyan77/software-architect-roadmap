@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effects and external systems · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="react-nextjs" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">React &amp; Next.js Engineering</a></nav>
+<p class="course-eyebrow">React rendering and effects</p><h1>Effects and external systems</h1>
+<p class="course-intro">An effect synchronizes committed UI with something outside React. A value derived solely from props and state can usually be calculated during render. A subscription needs cleanup that matches setup, because dependencies can change and development checks may exercise the setup and cleanup pair again.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Commit UI</li><li>Setup external subscription</li><li>Dependency changes</li><li>Cleanup and resubscribe</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Refactor a filtered list calculated in an effect, then implement a room subscription that safely switches rooms.</p>
+<details><summary>Show worked solution</summary><p>Derive the list during render. Subscribe using the room ID and unsubscribe from that exact connection in cleanup. Test switching quickly and unmounting.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://react.dev/learn/synchronizing-with-effects">Synchronizing with effects</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="keys-identity-and-resetting-state.html">← Keys, identity and resetting state</a> <a href="suspense-boundaries-and-streaming.html">Suspense boundaries and streaming →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

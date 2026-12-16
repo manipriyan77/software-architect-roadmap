@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pod identity and rollout permissions · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="kubernetes-containers" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Containers &amp; Kubernetes</a></nav>
+<p class="course-eyebrow">Scheduling, identity and traffic</p><h1>Pod identity and rollout permissions</h1>
+<p class="course-intro">A Kubernetes ServiceAccount identifies a workload inside the cluster. The workload&#x27;s identity and the deployer&#x27;s identity usually require different permissions. Role bindings set the subjects that may perform namespaced actions or a chosen cluster scope. Review both action and resource coverage.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Create workload identity</li><li>Bind scoped permissions</li><li>Call API</li><li>Observe allow or deny</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Design a read-only reconciler for one namespace while the deployment job can update its workload in another role.</p>
+<details><summary>Show worked solution</summary><p>Use separate identities, bind each role to its own subject and test expected permitted and denied operations in a local cluster. Avoid broad permissions for runtime reads.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kubernetes.io/docs/concepts/">Kubernetes concepts</a></li><li><a href="https://helm.sh/docs/">Helm documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="kubernetes-services-selectors-and-endpointslices.html">← Kubernetes Services, selectors and EndpointSlices</a> <a href="helm-renders-yaml-before-workloads-run.html">Helm renders YAML before workloads run →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

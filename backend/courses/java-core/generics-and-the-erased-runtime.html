@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generics and the erased runtime · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="java-core" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Java Core, Concurrency &amp; JVM</a></nav>
+<p class="course-eyebrow">Language and library contracts</p><h1>Generics and the erased runtime</h1>
+<p class="course-intro">A wildcard describes an unknown type argument. A list of an unknown subtype of Number can produce Number values, but the compiler cannot insert an arbitrary Number into it. Type erasure means a parameterized List generally carries no runtime element type to check against incoming data.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Compile-time bound</li><li>Read or write check</li><li>Erased bytecode</li><li>Runtime boundary validation</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Design a copy function that reads Integer values and writes them into a Number collection while also accepting other compatible pairs.</p>
+<details><summary>Show worked solution</summary><p>Use List&lt;? extends T&gt; for the source and List&lt;? super T&gt; for the destination, and copy one T at a time. Check runtime input at external boundaries.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://dev.java/learn/">Java tutorials and JVM tools</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="equality-hashing-and-collection-invariants.html">← Equality, hashing and collection invariants</a> <a href="streams-reductions-and-side-effects.html">Streams, reductions and side effects →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

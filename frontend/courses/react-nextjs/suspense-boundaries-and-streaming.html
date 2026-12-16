@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suspense boundaries and streaming · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="frontend" data-slug="react-nextjs" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">React &amp; Next.js Engineering</a></nav>
+<p class="course-eyebrow">React rendering and effects</p><h1>Suspense boundaries and streaming</h1>
+<p class="course-intro">A Suspense boundary allows supported work to show a fallback while that subtree is pending. The placement of boundaries shapes what users can see and interact with first. Streaming and client fallback behavior depend on the rendering context and data integration.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Start route render</li><li>Flush available shell</li><li>Resolve pending subtree</li><li>Reveal content</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>An account view has a fast balance summary and a slow recommendations feed. Compare one page-wide boundary with one around recommendations.</p>
+<details><summary>Show worked solution</summary><p>A local boundary can let the summary appear before recommendations. Measure the change in useful content timing and protect layout stability with a fallback of appropriate size. Add an error boundary for failures.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://react.dev/learn">React Learn</a></li><li><a href="https://nextjs.org/docs">Next.js documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="effects-and-external-systems.html">← Effects and external systems</a> <a href="server-and-client-component-boundaries.html">Server and client component boundaries →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

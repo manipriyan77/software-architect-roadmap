@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPC routing and failure domains · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="aws" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">AWS Cloud Architecture</a></nav>
+<p class="course-eyebrow">Secure and resilient workload design</p><h1>VPC routing and failure domains</h1>
+<p class="course-intro">Routing picks a destination path, while security policy determines permitted traffic. A private workload may need outbound internet access through a NAT path or private service connectivity through a VPC endpoint. Review where each dependency lives, including whether cross-zone routing creates an availability or cost dependency.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Instance selects route</li><li>NAT or VPC endpoint</li><li>Destination service</li><li>Return flow</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Draw traffic for a workload reading S3 and calling an external payments API. Plan for loss of one availability zone.</p>
+<details><summary>Show worked solution</summary><p>Evaluate an S3 gateway endpoint with appropriate policy, and separately design controlled egress for the payments API. Show route and security rules for each subnet and how the remaining zone continues to serve.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">AWS Well-Architected Framework</a></li><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html">AWS IAM User Guide</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="iam-authorization-from-a-request-trace.html">IAM authorization from a request trace →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

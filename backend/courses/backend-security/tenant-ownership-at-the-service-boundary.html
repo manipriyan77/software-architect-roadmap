@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenant ownership at the service boundary · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="backend-security" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Backend Security &amp; Identity</a></nav>
+<p class="course-eyebrow">Authorization and verification</p><h1>Tenant ownership at the service boundary</h1>
+<p class="course-intro">Authentication answers who is calling. Authorization compares that identity, the requested action, and the target resource. For multi-tenant systems the tenant context should come from trusted identity and policy, and data access should be constrained accordingly on every relevant path.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Authenticate identity</li><li>Resolve tenant context</li><li>Authorize action and resource</li><li>Scope data query</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Design authorization tests for a list and detail view using two tenants and separate fixture data.</p>
+<details><summary>Show worked solution</summary><p>Check users can read their own data, cross-tenant access is denied, and list counts do not expose other tenants. Check background jobs and administrative paths against the same policy assumptions.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="threat-models-as-testable-controls.html">Threat models as testable controls →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

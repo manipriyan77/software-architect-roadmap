@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go channels and goroutine ownership · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="python-go-scripting" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Python, Go &amp; Shell for Automation</a></nav>
+<p class="course-eyebrow">Go and shell</p><h1>Go channels and goroutine ownership</h1>
+<p class="course-intro">A channel synchronizes senders and receivers. Buffering decouples them temporarily but does not provide cancellation. Typically the producer closes its output when no further sends are possible, and a goroutine blocked on a send needs an exit path if the consumer stops reading.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Start producer</li><li>Deliver values</li><li>Consumer cancels</li><li>Producer releases and closes output</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Write a producer that streams items, then stop consuming after one item. Decide how the producer learns to exit.</p>
+<details><summary>Show worked solution</summary><p>Use a context or done signal as a selectable alternative to the send, close output when the producer is finished, and verify completion with a test. Avoid depending on a buffer to hide blocked goroutines.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a></li><li><a href="https://go.dev/doc/">Go documentation and language spec</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="shell-expansion-and-reliable-automation.html">← Shell expansion and reliable automation</a> <a href="python-package-boundaries-and-reproducibility.html">Python package boundaries and reproducibility →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

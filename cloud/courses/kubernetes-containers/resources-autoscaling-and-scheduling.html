@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resources, autoscaling and scheduling · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="kubernetes-containers" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Containers &amp; Kubernetes</a></nav>
+<p class="course-eyebrow">Scheduling, identity and traffic</p><h1>Resources, autoscaling and scheduling</h1>
+<p class="course-intro">Resource requests inform placement. Limits and actual usage affect runtime behavior, including throttling and memory pressure. A HorizontalPodAutoscaler adjusts replica count using selected metrics and may depend on requests to compute utilization percentages. Extra replicas also require capacity to schedule.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Set requests</li><li>Schedule workloads</li><li>Observe metric signal</li><li>Scale replicas</li><li>Verify capacity</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Model a CPU-bound app in which per-Pod requests are too low. Predict how that affects packing and a CPU utilization-based HPA.</p>
+<details><summary>Show worked solution</summary><p>Low requests can overpack nodes and make utilization percentages appear high at a given workload. Track pending Pods, throttling and latency under load before changing the target or node capacity.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kubernetes.io/docs/concepts/">Kubernetes concepts</a></li><li><a href="https://helm.sh/docs/">Helm documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="probes-and-graceful-rollout.html">← Probes and graceful rollout</a> <a href="kubernetes-services-selectors-and-endpointslices.html">Kubernetes Services, selectors and EndpointSlices →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

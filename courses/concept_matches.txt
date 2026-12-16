@@ -1,0 +1,73 @@
+# Topic | course lesson filename stem | concept heading pattern
+web-fundamentals | html-parsing-and-the-live-dom | ^Parse: DOM and CSSOM$
+web-fundamentals | flex-and-grid-intrinsic-sizing | minmax|Flex sizing|Grid tracks
+web-fundamentals | accessible-names-and-focus-recovery | Accessible names|Modal dialog|Focus management
+javascript-typescript | closures-capture-bindings | ^Closures$|Lexical scope
+javascript-typescript | prototype-lookup-and-receivers | Prototype chain|Prototypal inheritance
+javascript-typescript | iterators-generators-and-cleanup | Iteration protocol|^Generators$
+javascript-typescript | es-module-live-bindings-and-cycles | Live bindings|Circular dependencies|^ES modules: import and export$
+javascript-typescript | cancellation-and-stale-browser-results | Cancellation patterns|^AbortController$
+javascript-typescript | node-js-streams-and-backpressure | Backpressure|^Streams and buffers$
+javascript-typescript | narrowing-untrusted-input | Type narrowing|Runtime validation
+javascript-typescript | conditional-types-and-distributivity | Conditional types|Distributiv
+javascript-typescript | mapped-types-and-literal-preserving-checks | Mapped types|^satisfies$
+react-nextjs | keys-identity-and-resetting-state | Lists and keys|^Reconciliation$
+react-nextjs | effects-and-external-systems | ^useEffect$|When not to use useEffect|Effect cleanup
+react-nextjs | suspense-boundaries-and-streaming | ^Suspense$|Streaming SSR and Suspense
+react-nextjs | server-and-client-component-boundaries | Server vs client components|RSC payload
+react-nextjs | route-groups-layout-lifetime-and-url-state | Route groups|URL as state
+testing-tooling | playwright-synchronization-and-test-isolation | ^Locators$|Auto.wait|Web.first assertions
+testing-tooling | vite-dependency-graph-and-production-checks | ^Vite and webpack basics$
+performance-security | field-metrics-and-reproduction | Field data|Lab vs field|Real User Monitoring|Core Web Vitals
+performance-security | rendering-untrusted-content-safely | ^Content Security Policy|Output encoding|^Sanitization$
+frontend-architecture | state-ownership-by-lifetime | Server state|URL state|State ownership
+frontend-architecture | independent-releases-and-design-system-contracts | Module Federation|Micro.frontend trade
+java-core | overload-selection-and-dynamic-dispatch | Methods and overloading|Dynamic dispatch
+java-core | equality-hashing-and-collection-invariants | hashCode|^HashMap$
+java-core | generics-and-the-erased-runtime | Type erasure|PECS|Wildcards
+java-core | streams-reductions-and-side-effects | ^Collectors$|Parallel streams|Reduction
+java-core | visibility-and-atomicity | ^volatile$|Happens.before|Atomic classes
+java-core | jvm-allocation-and-pause-investigation | JFR and JMC
+data-structures-algorithms | amortized-growth-and-latency | Amorti[sz]ed analysis|Dynamic arrays
+data-structures-algorithms | graph-invariants-and-shortest-paths | Breadth.first|^BFS$|Dijkstra
+spring-ecosystem | dependency-injection-and-auto-configuration | Auto.configuration|^Dependency Injection$
+spring-ecosystem | mvc-webflux-and-blocking-boundaries | WebFlux and Reactor|Blocking pitfalls
+spring-ecosystem | jpa-fetch-plans-and-n-1-queries | Detecting N\+1|Fetch join|Entity graphs
+spring-ecosystem | web-request-tests-and-runtime-fidelity | ^Slice tests|Testcontainers
+api-design | compatibility-in-rest-graphql-and-protobuf | Compatibility rules|Field numbers and evolution rules
+databases | join-grain-and-window-functions | Window functions|Join types
+databases | index-access-and-selectivity | ^EXPLAIN|B.tree indexes|Index selection
+databases | redis-cache-consistency | Cache.aside|Cache invalidation
+messaging-streaming | event-time-and-watermarks | Watermarks|Event time
+messaging-streaming | kafka-transactions-and-external-effects | Kafka transactions|^Exactly.once|Transactional producer
+python-go-scripting | iterators-generators-and-context-management | Context managers|^Generators$
+python-go-scripting | async-cancellation-and-blocking-calls | ^asyncio|TaskGroup
+python-go-scripting | go-slices-and-backing-arrays | ^Slices and maps$|Backing arrays
+python-go-scripting | go-interface-values-and-cancellation | ^Context cancellation$|Typed nil
+python-go-scripting | shell-expansion-and-reliable-automation | Quoting|^Shell expansions
+python-go-scripting | go-channels-and-goroutine-ownership | ^Channels and select$
+python-go-scripting | python-package-boundaries-and-reproducibility | pyproject\.toml|Virtual environments
+distributed-systems | linearizability-and-session-expectations | Linearizability|^Consistency models$|^The consistency spectrum$
+distributed-systems | retry-amplification-and-deadlines | ^Timeouts$|Retries and backoff|Retry budgets
+backend-security | threat-models-as-testable-controls | Threat model|^STRIDE$
+ai-engineering | evaluation-of-changes-under-realistic-load | Golden dataset|Eval harness|Evaluation metrics
+linux-networking | limits-cgroups-and-container-symptoms | cgroups v2|CPU throttling
+aws | iam-authorization-from-a-request-trace | Policy evaluation logic|IAM policy evaluation
+aws | availability-objectives-and-failover-evidence | Health checks and failover|^RPO and RTO$
+serverless-event-driven | batch-handling-and-partial-failures | Partial batch|Batch failure
+serverless-event-driven | concurrency-as-a-dependency-budget | Reserved concurrency|Concurrency limits
+azure-gcp | identity-and-network-scope-across-clouds | Landing zone|VNet peering
+azure-gcp | managed-service-portability | Portability|Provider lock.in
+devops-cicd | git-history-and-reproducible-release-inputs | ^Rebase$|Merge vs rebase|Revert
+devops-cicd | docker-layers-build-context-and-reproducibility | Multi.stage builds|Layer caching|Build cache
+devops-cicd | ci-permissions-and-immutable-promotion | Artifact promotion|Build once
+infrastructure-as-code | configuration-provider-and-state | ^Terraform state$|^State commands$|^Drift$
+infrastructure-as-code | state-locking-and-blast-radius | State locking|Dependencies between states
+kubernetes-containers | resources-autoscaling-and-scheduling | Requests and limits|^HPA|Horizontal Pod Autoscaler
+kubernetes-containers | kubernetes-services-selectors-and-endpointslices | EndpointSlices|Service discovery
+kubernetes-containers | pod-identity-and-rollout-permissions | ServiceAccounts|Service accounts
+platform-engineering | backstage-ownership-and-golden-paths | Software catalog|Golden paths|^Backstage$
+observability-sre | trace-context-and-telemetry-cardinality | Cardinality|Context propagation
+cloud-security | short-lived-workload-identities | Workload identity|IRSA|Short.lived credentials
+cloud-security | preventive-policies-and-evidence | Preventive controls|Detective controls
+cloud-architecture-finops | migration-cutover-and-failback | Cutover|Failback

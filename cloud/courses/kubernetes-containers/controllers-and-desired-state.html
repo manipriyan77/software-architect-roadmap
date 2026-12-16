@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controllers and desired state · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="kubernetes-containers" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Containers &amp; Kubernetes</a></nav>
+<p class="course-eyebrow">Scheduling, identity and traffic</p><h1>Controllers and desired state</h1>
+<p class="course-intro">Kubernetes controllers continuously compare desired and observed state. A Deployment controller maintains ReplicaSets, which in turn maintain Pods. Deleting one managed Pod creates a deviation that is normally reconciled. Inspect ownership and controller events to distinguish replacement from a rollout.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Write Deployment spec</li><li>Controller updates ReplicaSet</li><li>Scheduler assigns Pods</li><li>Controllers observe status</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Delete a single Pod from a local two-replica Deployment and predict which object changes and which stays stable.</p>
+<details><summary>Show worked solution</summary><p>A new Pod identity appears under the same ReplicaSet when the template is unchanged. During a template update the Deployment generally creates a new ReplicaSet, so observe both owner references and rollout history.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://kubernetes.io/docs/concepts/">Kubernetes concepts</a></li><li><a href="https://helm.sh/docs/">Helm documentation</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="probes-and-graceful-rollout.html">Probes and graceful rollout →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

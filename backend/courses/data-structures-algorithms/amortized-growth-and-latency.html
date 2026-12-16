@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amortized growth and latency · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="backend" data-slug="data-structures-algorithms" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Data Structures &amp; Algorithms</a></nav>
+<p class="course-eyebrow">Beyond memorizing Big O</p><h1>Amortized growth and latency</h1>
+<p class="course-intro">A dynamic array can have amortized constant-time append even though a resize copies all existing elements. The amortized claim describes the total work over a sequence. A latency-sensitive caller can still observe the resize as a single expensive operation.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Fill capacity</li><li>Allocate larger buffer</li><li>Copy existing items</li><li>Continue cheap appends</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Compare doubling capacity with increasing capacity by a fixed amount. Which approach scales over many appends?</p>
+<details><summary>Show worked solution</summary><p>Doubling gives a geometric series of copies bounded by a constant multiple of the final size. Fixed increments lead to quadratic total copying. Preallocate when a tight single-operation latency budget matters and an estimate is available.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT Introduction to Algorithms</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="graph-invariants-and-shortest-paths.html">Graph invariants and shortest paths →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

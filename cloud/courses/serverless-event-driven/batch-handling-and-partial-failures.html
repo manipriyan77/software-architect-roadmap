@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch handling and partial failures · Architect Roadmaps</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rm4:theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/courses.css">
+</head>
+<body data-root="../../../" data-area="cloud" data-slug="serverless-event-driven" data-course="1">
+<main id="main"><div class="wrap course"><nav aria-label="Breadcrumb"><a href="../../../courses/index.html">Courses</a> / <a href="index.html">Serverless &amp; Event-Driven Cloud Architecture</a></nav>
+<p class="course-eyebrow">Event processing</p><h1>Batch handling and partial failures</h1>
+<p class="course-intro">A queue-triggered invocation can receive several records. Retrying an entire batch repeats work for already successful messages, while partial failure reporting can narrow retries under supported configurations. Duplicate delivery remains possible, so every side effect needs a replay-safe boundary.</p>
+<figure class="course-model"><figcaption>How it works</figcaption><ol><li>Receive batch</li><li>Persist per-record outcomes</li><li>Report failures</li><li>Retry only eligible records</li></ol></figure>
+
+<section class="course-exercise"><h2>Try it</h2><p>Batch A through D, where C has a transient error and D has invalid data. Define what should retry and where bad data should go.</p>
+<details><summary>Show worked solution</summary><p>Record stable IDs, retry transient failures with a bound, and route repeated or invalid inputs to a reviewable failure path. Verify source-specific rules for partial responses and FIFO ordering before deployment.</p></details></section>
+<h2>Further reading</h2><ul class="course-references"><li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">AWS Lambda Developer Guide</a></li></ul>
+<nav class="course-jump" aria-label="Lesson navigation"><a href="index.html">← Course contents</a> <a href="concurrency-as-a-dependency-budget.html">Concurrency as a dependency budget →</a></nav></div></main>
+<script src="../../../assets/manifest.js"></script>
+<script src="../../../assets/course-index.js"></script>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>
